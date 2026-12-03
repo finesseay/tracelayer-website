@@ -25,8 +25,8 @@ test('selected source assets and preserved archives', () => {
   assert.equal((homepage.match(/src="\/assets\/analytics.js"/g)||[]).length,1);
   assert(!homepage.includes('waitlist/demo.js'));
   const headPrefix = homepage.slice(0, 4096);
-  assert(headPrefix.includes('<meta property="og:image" content="https://tracelayer.com/assets/brand/og-share.png">'));
-  assert(headPrefix.includes('<meta name="twitter:image" content="https://tracelayer.com/assets/brand/og-share.png">'));
+  assert(headPrefix.includes('<meta property="og:image" content="https://tracelayer.com/assets/brand/og-share.png?v=1">'));
+  assert(headPrefix.includes('<meta name="twitter:image" content="https://tracelayer.com/assets/brand/og-share.png?v=1">'));
   assert(headPrefix.includes('<meta name="twitter:card" content="summary_large_image">'));
   const shareImage = fs.readFileSync(path.join(root, 'assets/brand/og-share.png'));
   assert.equal(shareImage.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
