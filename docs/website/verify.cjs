@@ -24,6 +24,15 @@ test('selected source assets and preserved archives', () => {
   assert(!/trial|14.day|free for 14|try pro/i.test(homepage));
   assert.equal((homepage.match(/src="\/assets\/analytics.js"/g)||[]).length,1);
   assert(!homepage.includes('waitlist/demo.js'));
+  const headPrefix = homepage.slice(0, 4096);
+  assert(headPrefix.includes('<meta property="og:image" content="https://tracelayer.com/assets/brand/og-share.png">'));
+  assert(headPrefix.includes('<meta name="twitter:image" content="https://tracelayer.com/assets/brand/og-share.png">'));
+  assert(headPrefix.includes('<meta name="twitter:card" content="summary_large_image">'));
+  const shareImage = fs.readFileSync(path.join(root, 'assets/brand/og-share.png'));
+  assert.equal(shareImage.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(shareImage.readUInt32BE(16), 1200);
+  assert.equal(shareImage.readUInt32BE(20), 630);
+  assert(shareImage.length < 300_000, `og-share.png should stay under 300KB (got ${shareImage.length})`);
   for (const [archive,original] of [['archive1','index.html'],['archive2','v2/index.html']]) {
     const archived = fs.readFileSync(path.join(root,archive,'index.html'),'utf8');
     const expected = require('node:child_process').execFileSync('git',['show',manifest.archiveSourceCommit+':'+original],{cwd:root,encoding:'utf8'})
