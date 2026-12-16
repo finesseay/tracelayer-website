@@ -24,6 +24,14 @@ test('selected source assets and preserved archives', () => {
   assert(!/trial|14.day|free for 14|try pro/i.test(homepage));
   assert.equal((homepage.match(/src="\/assets\/analytics.js"/g)||[]).length,1);
   assert(!homepage.includes('waitlist/demo.js'));
+  // Brand: every inline logo mark is the canonical one (guides/brand.md), never the old short pulse.
+  assert(!homepage.includes('M2 12h3l2.5-6 5 12 2.5-6h3'), 'old logo pulse is still on the homepage');
+  const canonicalPulse = 'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2';
+  for (const id of ['tlg-hd','tlg-dk','tlg-dk-confirmed']) {
+    const svg = new RegExp(`<svg[^>]*viewBox="0 0 48 48"[^>]*><defs><linearGradient id="${id}"[^>]*><stop stop-color="#6366F1"></stop><stop offset="1" stop-color="#14B8A6"></stop></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url\\(#${id}\\)"></rect><g transform="translate\\(11 11\\) scale\\(1.0833\\)"><path d="([^"]+)"`).exec(homepage);
+    assert(svg, `${id} is not the canonical mark`);
+    assert.equal(svg[1], canonicalPulse, `${id} pulse path`);
+  }
   const headPrefix = homepage.slice(0, 4096);
   assert(headPrefix.includes('<meta property="og:image" content="https://tracelayer.com/assets/brand/og-share.png?v=1">'));
   assert(headPrefix.includes('<meta name="twitter:image" content="https://tracelayer.com/assets/brand/og-share.png?v=1">'));
