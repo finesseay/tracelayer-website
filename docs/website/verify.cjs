@@ -101,7 +101,7 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await page.locator('#tl2Dock').isVisible(),false);
       if(viewport.width>760) {
         await page.locator('#tl-header-bar > a[aria-label="TraceLayer home"]').focus();
-        for(const label of ['How It Works','Platform','Pricing','Log In','Sign Up']) {
+        for(const label of ['How It Works','Platform','Pricing','Blog','Log In','Sign Up']) {
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),label);
         }

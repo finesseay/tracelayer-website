@@ -5,6 +5,7 @@ Static source for **https://tracelayer.com**. No build step is required.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Accepted Final Website Version, snapshot `fe13630279ebd592ab847e81cbf2eacafe239030440e231cae2a618e4bb82281`. |
+| `blog/` | Blog index, articles, stylesheet and original WebP illustrations. |
 | `hero/`, `features/`, `platform/`, `waitlist/`, `footer-options/` | Website animations, styles, fonts and newsletter popup. |
 | `assets/` | Current images/video plus preserved legacy assets and privacy-aware analytics. |
 | `archive1/` | Previous production homepage, preserved from commit `8793369`. |
