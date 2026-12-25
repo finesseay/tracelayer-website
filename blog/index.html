@@ -8,8 +8,6 @@
   <link rel="canonical" href="https://tracelayer.com/blog/">
   <meta property="og:image" content="https://tracelayer.com/blog/brief.webp">
   <link rel="icon" href="../hero/assets/tracelayer-logo.svg">
-  <link rel="stylesheet" href="../waitlist/style.css">
-  <link rel="stylesheet" href="../assets/mobile-layout.css">
   <link rel="stylesheet" href="style.css">
   <script src="../assets/mobile-navigation.js" defer></script>
   <script src="../assets/analytics.js" defer></script>
@@ -17,16 +15,14 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="ds-header-wrapper waitlist-theme">
-    <div class="ds-header-bar" id="tl-header-bar" role="navigation" aria-label="Main navigation" style="max-width:1280px">
-      <a href="../#main" aria-label="TraceLayer home" style="display:flex;align-items:center;gap:8px;min-width:0;color:var(--ds-color-brand-medium-reverse)">
-        <span style="flex-shrink:0;display:inline-flex;align-items:center;gap:8px">
+  <div class="ds-header-wrapper">
+    <div class="ds-header-bar" id="tl-header-bar" role="navigation" aria-label="Main navigation">
+      <a href="../#main" aria-label="TraceLayer home">
+        <span>
           <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="tlg-hd" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6366F1"></stop><stop offset="1" stop-color="#14B8A6"></stop></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url(#tlg-hd)"></rect><g transform="translate(11 11) scale(1.0833)"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>
-          <span class="tl-brand-word" style="font-size:17px;color:var(--ds-color-text-primary)">tracelayer</span>
+          <span class="tl-brand-word">tracelayer</span>
         </span>
-        <span style="display:inline-flex;align-items:flex-start;gap:5px;min-width:0">
-          <span class="tl-ea-chip">Early access</span>
-        </span>
+
       </a>
       <button class="tl-menu-toggle" type="button" aria-label="Open menu" aria-controls="tl-header-links" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="tl-menu-open-icon" d="M4 7h16M4 12h16M4 17h16"/><path class="tl-menu-close-icon" d="m6 6 12 12M6 18 18 6"/></svg>
@@ -35,31 +31,37 @@
         <a href="../#team-benefits">How It Works</a>
         <a href="../#platform">Platform</a>
         <a href="../#pricing">Pricing</a>
-        <a href="./" aria-current="page">Blog</a>
+        <a href="index.html" aria-current="page">Blog</a>
         <a href="https://tracelayer.com/login" target="_blank" rel="noopener">Log In</a>
       </div>
-      <a class="ds-btn-secondary tl-header-join" href="https://tracelayer.com/signup" target="_blank" rel="noopener">Sign Up</a>
+      <a class="tl-header-join" href="https://tracelayer.com/signup" target="_blank" rel="noopener">Sign Up</a>
     </div>
   </div>
 </header>
 <main id="main">
   <h1>TraceLayer Blog</h1>
-  <p class="lead">Practical guides to working with AI teammates.</p>
-  <div class="posts">
-    <a class="card" href="brief.html">
-      <img src="brief.webp" width="1200" height="714" alt="">
+  <a class="feature" href="brief.html">
+    <img src="brief.webp" width="1200" height="714" alt="" fetchpriority="high">
+    <div>
       <span class="category">Delegation</span>
       <h2>How to brief an AI teammate in three sentences</h2>
-    </a>
+      <p>Tell your teammate what you need to decide, which evidence to use and where to stop. Try it with an example from a returns desk.</p>
+      <span class="read">Read the guide</span>
+    </div>
+  </a>
+  <h2 class="more">More guides</h2>
+  <div class="posts">
     <a class="card" href="review.html">
       <img src="review.webp" width="1200" height="714" alt="">
       <span class="category">Human review</span>
-      <h2>Where should an AI agent stop for approval?</h2>
+      <h3>Where should an AI agent stop for approval?</h3>
+      <p>A shipment is late. What can your agent do before you check the message to customers?</p>
     </a>
     <a class="card" href="report.html">
       <img src="report.webp" width="1200" height="714" alt="">
       <span class="category">Team updates</span>
-      <h2>What belongs in a weekly AI report?</h2>
+      <h3>What belongs in a weekly AI report?</h3>
+      <p>Turn a count of unanswered support tickets into a staffing decision your team can make on Monday morning.</p>
     </a>
   </div>
 </main>
