@@ -26,6 +26,9 @@ Newsletter capture uses the existing `api.tracelayer.com/waitlist` service.
 
 ## Local checks
 
+After changing homepage navigation, run `node docs/website/sync-blog-header.cjs`.
+The website tests check the static blog bundle against the homepage source.
+
 ```sh
 npm install --no-save --package-lock=false playwright
 node --test docs/website/verify.cjs

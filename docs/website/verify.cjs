@@ -278,3 +278,41 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
   assert.equal(range.status,206);assert.equal(range.headers.get('content-range'),`bytes 0-1023/${explainer.bytes}`);
   for(const asset of ['/legal/downloads/terms.pdf','/legal/downloads/privacy.pdf','/legal/downloads/terms.txt','/legal/downloads/privacy.txt'])assert.equal((await fetch(base+asset)).status,200);
 });
+
+test('blog pages use the homepage navigation, styles and fonts', () => {
+  require('./sync-blog-header.cjs')(true);
+});
+
+test('blog navigation matches homepage layout and mobile disclosure', async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium', args:['--no-sandbox']});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  await page.route(/^https?:/, route => route.abort());
+  async function measure(file) {
+    await page.goto(require('node:url').pathToFileURL(path.join(root,file)).href, {waitUntil:'domcontentloaded'});
+    await page.evaluate(() => document.fonts.ready);
+    return page.locator('#tl-header-bar, .tl-brand-word, .tl-header-links a, .tl-header-join').evaluateAll(nodes =>
+      nodes.map(node => {
+        const {x,y,width,height} = node.getBoundingClientRect();
+        const {font,color} = getComputedStyle(node);
+        return [x,y,width,height,font,color];
+      }));
+  }
+  for (const width of [320,390,760,768,1024,1440]) {
+    await page.setViewportSize({width,height:800});
+    const home = await measure('index.html');
+    for (const file of ['index','brief','report','review']) {
+      assert.deepEqual(await measure('blog/'+file+'.html'), home, file+' at '+width);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (width <= 760) {
+        const links = page.locator('#tl-header-links');
+        assert(await links.isHidden());
+        await page.click('.tl-menu-toggle');
+        assert(await links.isVisible());
+        await page.keyboard.press('Escape');
+        assert(await links.isHidden());
+      }
+    }
+  }
+});
