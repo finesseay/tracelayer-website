@@ -48,3 +48,20 @@ main.layers { padding-top: 0 }
   .layers .feature img { order:0 }
   .layers .intro::before { mask-image:linear-gradient(transparent 58%,black) }
 }
+
+/* Extend the colour to both edges while keeping the title aligned with the posts. */
+body:has(.night-hero) { container-type: inline-size }
+.night-hero .intro::after {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 0 calc(50% - 50cqw);
+  background: radial-gradient(ellipse at 3% 65%, #13404a80, transparent 56%),
+              radial-gradient(ellipse at 100% 48%, #4d367777, transparent 64%), #101626;
+}
+.night-hero h1 { color: #eef1ff }
+.night-hero h1 span { color: #bceee1 }
+.night-hero .intro p { color: #d3dded }
+.night-hero #trace stop:first-child { stop-color: #989aff }
+.night-hero #trace stop:last-child { stop-color: #66e4ce }
+.night-hero .topics { border-top: 0 }
