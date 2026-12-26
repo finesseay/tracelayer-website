@@ -35,6 +35,8 @@ function sync(check = false) {
   for (const file of ['footer-options/layouts.css', 'platform/style.css', 'assets/6ef15091167b26d0.png']) {
     emit(file, read(file));
   }
+  // Older cached blog CSS stretches every image, including the footer logo.
+  const version = require('node:crypto').createHash('sha256').update(read('blog/style.css')).digest('hex').slice(0, 12);
   for (const file of fs.readdirSync(blog).filter(name => name.endsWith('.html'))) {
     const current = file === 'index.html' ? 'page' : 'location';
     const menu = header[0].replaceAll('href="#', 'href="https://tracelayer.com/#')
@@ -44,7 +46,10 @@ function sync(check = false) {
     if (!block.test(page)) throw Error('Missing header in ' + file);
     const end = /<div class="waitlist-area waitlist-theme">[\s\S]*?<script src="waitlist\/signup.js"><\/script>/;
     if (!end.test(page)) throw Error('Missing footer in ' + file);
-    emit(file, page.replace(block, () => '<header>\n' + menu + '\n</header>')
+    const stylesheet = /href="style\.css(?:\?v=[a-f0-9]+)?"/;
+    if (!stylesheet.test(page)) throw Error('Missing blog stylesheet in ' + file);
+    emit(file, page.replace(stylesheet, 'href="style.css?v=' + version + '"')
+      .replace(block, () => '<header>\n' + menu + '\n</header>')
       .replace(end, () => footer));
   }
   for (const file of ['assets/mobile-navigation.js','assets/mobile-layout.css','waitlist/style.css','waitlist/fonts.css']) {

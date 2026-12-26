@@ -325,6 +325,9 @@ test('blog closing section matches the homepage and opens the newsletter', async
   await page.route(/^https?:/, route => route.abort());
   await page.route('https://api.tracelayer.com/waitlist', route =>
     route.fulfill({json:{number:1, ahead:0}, headers:{'Access-Control-Allow-Origin':'*'}}));
+  // Simulate a returning reader with the original unversioned image rule cached.
+  await page.route('**/blog/style.css', route =>
+    route.fulfill({contentType:'text/css', body:'img { width: 100%; height: auto }'}));
   async function closing(file) {
     await page.goto(require('node:url').pathToFileURL(path.join(root,file)).href, {waitUntil:'domcontentloaded'});
     await page.locator('.ares-closing').scrollIntoViewIfNeeded();
