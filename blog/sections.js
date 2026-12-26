@@ -1,6 +1,6 @@
 (() => {
   const params = new URLSearchParams(location.search);
-  if (window !== window.top && params.get('design') === 'current') return;
+  const compareOriginal = window !== window.top && params.get('design') === 'current';
 
   const main = document.querySelector('main');
   const nav = main.querySelector('.topics');
@@ -15,6 +15,7 @@
     press: 'News coverage and interviews will appear here.'
   };
   main.classList.add('layers');
+  if (!compareOriginal) main.classList.add('night-hero');
   main.querySelector('.intro p').hidden = false;
   nav.hidden = false;
   selected.setAttribute('aria-current', 'page');
