@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="platform/style.css">
   <link rel="stylesheet" href="assets/mobile-layout.css">
   <script src="assets/mobile-navigation.js" defer></script>
-  <link rel="stylesheet" href="sections.css">
-  <script defer src="sections.js"></script>
+  <link rel="stylesheet" href="sections.css?v=layers1">
+  <script defer src="sections.js?v=layers1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,10 +62,13 @@
     <a href="?section=all">All</a>
     <a href="?section=guides">Guides</a>
     <a href="?section=changelog">Changelog</a>
-    <a href="?section=launches">Product launches</a>
-    <a href="?section=team">From the team</a>
-    <a href="?section=community">From the community</a>
-    <a href="?section=press">Press</a>
+    <button type="button" aria-expanded="false" aria-controls="extra-topics">More</button>
+    <div id="extra-topics">
+      <a href="?section=launches">Product launches</a>
+      <a href="?section=team">From the team</a>
+      <a href="?section=community">From the community</a>
+      <a href="?section=press">Press</a>
+    </div>
   </nav>
   <div class="empty" hidden>
     <h2></h2>

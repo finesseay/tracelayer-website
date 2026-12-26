@@ -13,7 +13,6 @@ nav { background:white; padding:12px 16px; border-bottom:1px solid #dfe4e2 }
 strong { margin-right:14px }
 button,a { color:inherit; font:inherit; font-weight:500; cursor:pointer; padding:10px 12px; border:0; border-radius:10px; background:transparent }
 button:hover,a:hover { background:#edf1ef }
-button[aria-pressed=true] { color:white; background:#096f60 }
 #mode { margin-left:auto; border:1px solid #cad4d2 }
 main { display:flex; gap:12px; padding:0 12px 12px }
 section { flex:1; min-width:0 }
@@ -31,36 +30,17 @@ iframe { transform-origin:top left }
 }
 </style>
 <nav aria-label="Blog design">
-  <strong>Blog designs</strong>
-  <div id="options"></div>
+  <strong>Layers</strong>
   <button id="mode"></button>
-  <a id="open">Open design</a>
+  <a href="index.html">Open blog</a>
 </nav>
 <main>
   <section id="before"><h2>Current screen</h2><div class="frame"><iframe title="Current screen" src="index.html?design=current"></iframe></div></section>
-  <section><h2>Proposed mockup</h2><div class="frame"><iframe title="Proposed mockup" id="after"></iframe></div></section>
+  <section><h2>Proposed mockup</h2><div class="frame"><iframe title="Proposed mockup" src="index.html"></iframe></div></section>
 </main>
 <script>
-const names = ['Layers','Signal','Dots','Routes','Orbit'];
 const before = document.getElementById('before');
-const after = document.getElementById('after');
 const mode = document.getElementById('mode');
-function choose(name) {
-  const url = 'index.html?design=' + name.toLowerCase();
-  after.src = url;
-  document.getElementById('open').href = url;
-  for (const button of document.querySelectorAll('#options button')) {
-    button.setAttribute('aria-pressed', button.dataset.name === name);
-  }
-}
-names.forEach((name,i) => {
-  const button = document.createElement('button');
-  button.textContent = (i+1) + ' ' + name;
-  button.dataset.name = name;
-  button.onclick = () => choose(name);
-  document.getElementById('options').append(button);
-});
-choose(names[0]);
 function layout() {
   mode.textContent = before.hidden ? 'Compare' : 'Full width';
   for (const frame of document.querySelectorAll('iframe')) {

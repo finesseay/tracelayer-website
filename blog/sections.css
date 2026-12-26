@@ -1,10 +1,10 @@
-main[data-design] { padding-top: 0 }
-[data-design] .intro {
+main.layers { padding-top: 0 }
+.layers .intro {
   position: relative;
   padding: clamp(36px,5vw,72px) 0;
   isolation: isolate;
 }
-[data-design] h1 { font-size: clamp(36px,5vw,64px); letter-spacing: -.055em; margin-bottom: 12px }
+.layers h1 { font-size: clamp(36px,5vw,64px); letter-spacing: -.055em; margin-bottom: 12px }
 .intro p { margin: 0; color: #515c68; font-size: clamp(17px,1.55vw,21px); max-width: min(57%, 49ch); text-wrap: pretty }
 .intro svg { position: absolute; width: 40%; right: 0; top: 50%; transform: translateY(-50%); z-index: -1 }
 .topics { display: flex; flex-wrap: wrap; gap: 0 clamp(16px,2.4vw,36px); border-block: var(--rule); margin-bottom: 40px }
@@ -13,55 +13,38 @@ main[data-design] { padding-top: 0 }
 .empty { padding: 48px 0 80px; text-align: center }
 .empty p { max-width: 46ch; margin: 12px auto 24px; color: #515c68 }
 .empty a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
-[data-design=layers] .intro::before, [data-design=routes] .intro::before {
+.layers .intro::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background: radial-gradient(#8da4b477 .85px, transparent 1px) center / 14px 14px;
   mask-image: linear-gradient(90deg,transparent 50%,black);
 }
-:is([data-design=layers],[data-design=orbit]) .feature { grid-template-columns: 1fr 50% }
-:is([data-design=layers],[data-design=orbit]) .feature img { order: 1 }
-[data-design=signal] { color: white; --accent: #70e4d1; --rule: 1px solid #303848 }
-body:has([data-design=signal]) { background: #101626 }
-[data-design=signal] :is(p,.topics a:not(:hover,[aria-current])) { color: #c4ccda }
-:is([data-design=signal],[data-design=dots]) .posts { display: contents }
-:is([data-design=signal],[data-design=dots]) .more { display:none }
-:is([data-design=signal],[data-design=dots]) { display:grid; grid-template-columns: repeat(3,1fr); column-gap: 28px }
-:is([data-design=signal],[data-design=dots]) :is(.intro,.topics,.empty) { grid-column:1/-1 }
-:is([data-design=signal],[data-design=dots]) .feature { display:block }
-:is([data-design=signal],[data-design=dots]) .feature img { height:auto }
-:is([data-design=signal],[data-design=dots]) .feature h2 { font-size:26px; line-height:1.24 }
-:is([data-design=signal],[data-design=dots]) .feature p { font-size:16px; margin-top:10px }
-:is([data-design=signal],[data-design=dots]) .category { margin:20px 0 8px }
-:is([data-design=signal],[data-design=dots]) .read { display:none }
-[data-design=dots] .intro { text-align:center; padding-top: 36px }
-[data-design=dots] .intro svg { position:static; transform:none; display:block; margin: 0 auto 18px; width:240px }
-[data-design=dots] .intro { display:flex; flex-direction:column; align-items:center; padding-bottom:32px }
-[data-design=dots] .intro svg { order:-1 }
-[data-design=dots] .intro p { max-width:100% }
-:is([data-design=dots],[data-design=orbit]) .topics { gap:8px; border:none; justify-content:center }
-:is([data-design=dots],[data-design=orbit]) .topics a { border-radius: 24px; min-height: 44px; padding: 0 16px; background:#edf1ef }
-:is([data-design=dots],[data-design=orbit]) .topics a:is(:hover,[aria-current]) { background:#096f60; color:white; box-shadow:none }
-[data-design=routes] .topics { border-block: 1px dashed #b7c8c9 }
-[data-design=routes] .posts { grid-template-columns:1fr }
-[data-design=routes] .card { display:grid; column-gap:32px; grid-template-columns: 28% 1fr; align-content:center }
-[data-design=routes] .card img { grid-row:1/4 }
-[data-design=orbit] .intro { margin:32px 0; border-radius:14px; padding-inline:4%; background:linear-gradient(115deg,#e7f8f3,#eeedff) }
-[data-design=orbit] .intro svg { right:3% }
-[data-design=orbit] .topics { justify-content:flex-start }
+.layers .feature { grid-template-columns: 1fr 50% }
+.layers .feature img { order: 1 }
+#extra-topics { display: contents }
+.topics button { display: none }
 @media(max-width:960px) {
   .topics { column-gap:16px }
-  .topics a { font-size:14px; min-height:44px }
+  .topics a, .topics button { font-size:14px; min-height:44px }
+}
+@media(max-width:900px) {
+  .topics { margin-bottom:28px; padding-block:6px; justify-content:space-between; column-gap:8px }
+  .topics button {
+    display:flex; align-items:center; gap:7px; padding:0 3px; background:none;
+    color:#515c68; border:none; font-family:inherit; font-weight:500; cursor:pointer;
+  }
+  .topics button::after {
+    content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .topics button[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+  #extra-topics { display:flex; flex-direction:column; align-items:flex-start; width:100%; border-top:var(--rule) }
+  .topics button[aria-expanded=false] + #extra-topics { display:none }
 }
 @media(max-width:760px) {
-  [data-design] .intro { padding-block:24px }
-  [data-design] .intro svg { position:static; transform:none; display:block; width:180px; margin:16px 0 0 }
-  [data-design=dots] .intro svg { margin:0 auto 12px }
+  .layers .intro { padding-block:24px }
+  .layers .intro svg { position:static; transform:none; display:block; width:180px; margin:16px 0 0 }
   .intro p { max-width:100% }
-  .topics { margin-bottom:28px; padding-block:6px }
-  :is([data-design=dots],[data-design=orbit]) .topics a { padding-inline:11px }
-  :is([data-design=layers],[data-design=orbit]) .feature, [data-design=routes] .card { grid-template-columns:1fr }
-  :is([data-design=layers],[data-design=orbit]) .feature img { order:0 }
-  :is([data-design=signal],[data-design=dots]) { grid-template-columns:1fr; row-gap: 28px }
-  :is([data-design=signal],[data-design=dots]) .topics { margin-block:-20px 0 }
-  [data-design=layers] .intro::before, [data-design=routes] .intro::before { mask-image:linear-gradient(transparent 58%,black) }
+  .layers .feature { grid-template-columns:1fr }
+  .layers .feature img { order:0 }
+  .layers .intro::before { mask-image:linear-gradient(transparent 58%,black) }
 }
