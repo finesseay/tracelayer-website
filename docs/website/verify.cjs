@@ -96,7 +96,12 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await page.locator('#features .demo').count(),4);
       assert.equal(await page.locator('.how-link').getAttribute('href'),'#platform');
       assert.equal(await page.locator('#tl-header-links a[href="#platform"]').innerText(),'How It Works');
-      assert.equal(await page.locator('.how-link').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 118, 110)');
+      for (const selector of ['.how-link', '.tl-header-join', '.tl-plan-cta', '.tl-compare-toggle',
+        '.tl-billing button[aria-pressed="true"]', '.tl-plan-badge', '.ares-closing .ds-btn-primary',
+        '.tl2-dock-join', '.tl2-dock-send']) {
+        const fills = await page.locator(selector).evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor));
+        assert(fills.length && fills.every(fill => fill === 'rgb(15, 118, 110)'), selector+' '+fills);
+      }
       await page.locator('#hero-demo .view').click();
       await page.locator('#modal .nextframe').click();
       await page.locator('#modal img').evaluate(img=>img.decode());

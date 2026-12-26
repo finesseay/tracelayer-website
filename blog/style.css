@@ -11,7 +11,7 @@ body {
   background: #fcfcfa;
   color: #141d2a;
   font: 16px/1.6 Inter, Arial, sans-serif;
-  --accent: #096f60;
+  --accent: var(--tl-action);
   --rule: 1px solid #dfe4e2;
 }
 a { color: inherit; text-decoration: none }

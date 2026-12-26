@@ -6,13 +6,13 @@
 .tl-pricing .tl-pricing-lead{margin:14px auto 0;margin-inline:auto;text-align:center;max-width:620px;color:#cccbe0;font-size:16px;line-height:1.7}
 .tl-billing{display:inline-flex;gap:4px;margin:30px auto 0;padding:4px;border:1px solid hsla(0,0%,100%,.15);border-radius:999px;background:hsla(0,0%,100%,.04)}
 .tl-billing button{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:transparent;color:#cccbe0;font:500 14px/1 var(--ds-font-sans);padding:10px 18px;cursor:pointer}
-.tl-billing button[aria-pressed="true"]{background:#fff;color:#0a0a0a}
+.tl-billing button[aria-pressed="true"]{background:var(--tl-action);color:#fff}
 .tl-billing-save{font-size:11px;padding:3px 8px;border-radius:999px;background:#2dd4bf26;color:#5eead4;letter-spacing:.01em}
-.tl-billing button[aria-pressed="true"] .tl-billing-save{background:#0f766e1f;color:#0f766e}
+.tl-billing button[aria-pressed="true"] .tl-billing-save{background:#fff;color:var(--tl-action)}
 .tl-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px;text-align:left}
 .tl-plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 22px 22px;border:1px solid #aaa1d32e;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#8873ca24,transparent 70%),#15182d22}
 .tl-plan.is-popular{border-color:#5eead466;background:radial-gradient(ellipse at 50% 0,#2dd4bf26,transparent 70%),#15182d33}
-.tl-plan-badge{position:absolute;top:-11px;left:22px;padding:3px 10px;border-radius:999px;background:#5eead4;color:#0a0a0a;font-size:11px;font-weight:600;letter-spacing:.01em}
+.tl-plan-badge{position:absolute;top:-11px;left:22px;padding:3px 10px;border-radius:999px;background:var(--tl-action);color:#fff;font-size:11px;font-weight:600;letter-spacing:.01em}
 .tl-plan h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.5px;color:#fff}
 .tl-plan-for{margin:6px 0 0;color:#c4c0df;font-size:14px;line-height:1.5;min-height:42px}
 .tl-plan-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;min-height:52px}

@@ -201,8 +201,8 @@
     },
     {
       "path": "platform/style.css",
-      "bytes": 10286,
-      "sha256": "9917975ba62b15dc076f198d9fca7c3bc96fbe4635319063a66717f2cce3be09"
+      "bytes": 10142,
+      "sha256": "14a8d8858896dfe3d91b3ee0d3f3d31f448d9280bd0c5e2b178301d553ea4aae"
     },
     {
       "path": "waitlist/signup.js",
@@ -211,8 +211,8 @@
     },
     {
       "path": "waitlist/style.css",
-      "bytes": 21824,
-      "sha256": "2723653896f17c1c3cbbbf8a807bcaae8d475c5f6cba7f7675f9b9b7b94795fe"
+      "bytes": 21932,
+      "sha256": "026ff360288380aabd3537f4126de744d60eb0e10b5875ee05eabf44dfaf9998"
     },
     {
       "path": "legal/assets/legal.css",
@@ -292,8 +292,8 @@
     },
     {
       "path": "assets/pricing.css",
-      "bytes": 5859,
-      "sha256": "1c1237a5478115f3e19396052731a335b5205b904d02d0a713b2f5d42b611859"
+      "bytes": 5878,
+      "sha256": "4ac740f7ed73e6403a933b838953e561e7a085ac0cd27fa0153cac449cf58544"
     },
     {
       "path": "assets/pricing.js",
