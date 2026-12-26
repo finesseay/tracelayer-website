@@ -96,7 +96,15 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await page.locator('#features .demo').count(),4);
       assert.equal(await page.locator('.how-link').getAttribute('href'),'#platform');
       assert.equal(await page.locator('#tl-header-links a[href="#platform"]').innerText(),'How It Works');
-      for (const selector of ['.how-link', '.tl-header-join', '.tl-plan-cta', '.tl-compare-toggle',
+      const join = page.locator('.tl-header-join');
+      assert.equal(await join.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+      if (viewport.width > 760) {
+        await join.hover();
+        await join.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+        assert.equal(await join.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 118, 110)');
+        await page.mouse.move(0,0);
+      }
+      for (const selector of ['.how-link', '.tl-plan-cta', '.tl-compare-toggle',
         '.tl-billing button[aria-pressed="true"]', '.tl-plan-badge', '.ares-closing .ds-btn-primary',
         '.tl2-dock-join', '.tl2-dock-send']) {
         const fills = await page.locator(selector).evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor));
