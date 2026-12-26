@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blog design review | TraceLayer</title>
+<style>
+@font-face { font-family:Inter; src:url(assets/InterVariable.woff2) }
+* { box-sizing:border-box }
+body { margin:0; color:#141d2a; background:#edf1ef; font:14px Inter,sans-serif }
+nav,div { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+nav { background:white; padding:12px 16px; border-bottom:1px solid #dfe4e2 }
+strong { margin-right:14px }
+button,a { color:inherit; font:inherit; font-weight:500; cursor:pointer; padding:10px 12px; border:0; border-radius:10px; background:transparent }
+button:hover,a:hover { background:#edf1ef }
+#mode { margin-left:auto; border:1px solid #cad4d2 }
+main { display:flex; gap:12px; padding:0 12px 12px }
+section { flex:1; min-width:0 }
+h2 { font-size:14px; margin:14px 0 }
+iframe { display:block; border:none; background:white }
+.frame { display:block; overflow:hidden; border-radius:12px; height:calc(100dvh - 124px); min-height:450px }
+iframe { transform-origin:top left }
+@media(max-width:800px) {
+  nav { padding:8px; gap:4px }
+  strong { display:none }
+  button,a { padding:10px 8px; min-height:44px }
+  main { padding:0 5px; gap:5px }
+  .frame { height:calc(100dvh - 190px) }
+  h2 { font-size:12px }
+}
+</style>
+<nav aria-label="Blog design">
+  <strong>Layers</strong>
+  <button id="mode"></button>
+  <a href="index.html">Open blog</a>
+</nav>
+<main>
+  <section id="before"><h2>Current screen</h2><div class="frame"><iframe title="Current screen" src="index.html?design=current"></iframe></div></section>
+  <section><h2>Proposed mockup</h2><div class="frame"><iframe title="Proposed mockup" src="index.html"></iframe></div></section>
+</main>
+<script>
+const before = document.getElementById('before');
+const mode = document.getElementById('mode');
+function layout() {
+  mode.textContent = before.hidden ? 'Compare' : 'Full width';
+  for (const frame of document.querySelectorAll('iframe')) {
+    const {clientWidth:w,clientHeight:h} = frame.parentElement;
+    if (!w) continue;
+    const scale = before.hidden ? 1 : Math.min(1,w/(innerWidth < 800 ? 390 : 1200));
+    frame.style.width = w/scale + 'px';
+    frame.style.height = h/scale + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+}
+before.hidden = innerWidth < 800;
+mode.onclick = () => { before.hidden = !before.hidden; layout() };
+window.addEventListener('resize',layout);
+layout();
+</script>
+</html>

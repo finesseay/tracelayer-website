@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="platform/style.css">
   <link rel="stylesheet" href="assets/mobile-layout.css">
   <script src="assets/mobile-navigation.js" defer></script>
+  <link rel="stylesheet" href="sections.css?v=layers1">
+  <script defer src="sections.js?v=layers1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +46,36 @@
   </div>
 </header>
 <main id="main">
-  <h1>TraceLayer Blog</h1>
-  <a class="feature" href="brief.html">
+  <div class="intro">
+    <h1>TraceLayer Blog</h1>
+    <p hidden>Guides for working with AI teammates and news from TraceLayer.</p>
+    <svg hidden aria-hidden="true" viewBox="0 0 480 180" fill="none">
+      <defs>
+        <linearGradient id="trace">
+          <stop stop-color="#6366f1"/>
+          <stop offset="1" stop-color="#14b8a6"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <nav hidden class="topics" aria-label="Blog sections">
+    <a href="?section=all">All</a>
+    <a href="?section=guides">Guides</a>
+    <a href="?section=changelog">Changelog</a>
+    <button type="button" aria-expanded="false" aria-controls="extra-topics">More</button>
+    <div id="extra-topics">
+      <a href="?section=launches">Product launches</a>
+      <a href="?section=team">From the team</a>
+      <a href="?section=community">From the community</a>
+      <a href="?section=press">Press</a>
+    </div>
+  </nav>
+  <div class="empty" hidden>
+    <h2></h2>
+    <p></p>
+    <a href="?section=all">View all posts</a>
+  </div>
+  <a class="feature" data-section="guides" href="brief.html">
     <img src="brief.webp" width="1200" height="714" alt="" fetchpriority="high">
     <div>
       <span class="category">Delegation</span>
@@ -56,13 +86,13 @@
   </a>
   <h2 class="more">More guides</h2>
   <div class="posts">
-    <a class="card" href="review.html">
+    <a class="card" data-section="guides" href="review.html">
       <img src="review.webp" width="1200" height="714" alt="">
       <span class="category">Human review</span>
       <h3>Where should an AI agent stop for approval?</h3>
       <p>A shipment is late. What can your agent do before you check the message to customers?</p>
     </a>
-    <a class="card" href="report.html">
+    <a class="card" data-section="guides" href="report.html">
       <img src="report.webp" width="1200" height="714" alt="">
       <span class="category">Team updates</span>
       <h3>What belongs in a weekly AI report?</h3>
@@ -86,7 +116,7 @@
             <a class="mars-contact" href="mailto:hello@tracelayer.com">hello@tracelayer.com</a>
             <div class="mars-social"><a href="https://www.linkedin.com/company/143889446/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tracelayer" target="_blank" rel="noopener noreferrer">X</a></div>
           </div>
-          <nav class="mars-links" aria-label="Footer product"><h3>Explore</h3><a href="https://tracelayer.com/#team-benefits">How It Works</a><a href="https://tracelayer.com/#platform">Platform</a><a href="index.html">Blog</a><a href="https://tracelayer.com/login" target="_blank" rel="noopener">Log In</a><a href="https://tracelayer.com/signup" target="_blank" rel="noopener">Sign Up</a></nav>
+          <nav class="mars-links" aria-label="Footer product"><h3>Explore</h3><a href="https://tracelayer.com/#team-benefits">How It Works</a><a href="https://tracelayer.com/#platform">Platform</a><a href="index.html">Blog</a></nav>
           <nav class="mars-links" aria-label="Legal"><h3>Legal</h3><a href="https://tracelayer.com/legal/privacy.html">Privacy Policy</a><a href="https://tracelayer.com/legal/terms.html">Terms of Service</a></nav>
           <div class="mars-newsletter"><h3>Stay in the loop</h3><p>Product news and updates.<br>From our team to yours.</p><button type="button" class="newsletter-trigger" aria-controls="tl2Dock" aria-expanded="false">Subscribe to our newsletter</button></div>
         </div>
