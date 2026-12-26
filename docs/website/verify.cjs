@@ -92,16 +92,20 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)missing.push(r.url());});
       await page.goto(base+'/');await page.evaluate(()=>document.fonts.ready);
-      assert.match((await page.locator('h1').innerText()).replace(/\s+/g,' '),/The easiest way to integrate AI agents into your team/);
-      const logos = page.locator('#orbit-hero .tool');
-      assert.equal(await logos.count(),8);
-      assert.equal(await page.locator('#orbit-hero button.tool, #orbit-hero .orbit-controls').count(),0);
-      assert.equal(await page.locator('#team-benefits .detail, #team-benefits .caption').count(),0);
-      assert(await logos.evaluateAll(nodes=>nodes.every(node=>getComputedStyle(node).touchAction==='auto' && !node.hasAttribute('tabindex'))));
+      assert.match((await page.locator('h1').innerText()).replace(/\s+/g,' '),/A new era of Collaborative AI/);
+      assert.equal(await page.locator('#features .demo').count(),4);
+      assert.equal(await page.locator('.how-link').getAttribute('href'),'#platform');
+      assert.equal(await page.locator('#tl-header-links a[href="#platform"]').innerText(),'How It Works');
+      assert.equal(await page.locator('.how-link').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 118, 110)');
+      await page.locator('#hero-demo .view').click();
+      await page.locator('#modal .nextframe').click();
+      await page.locator('#modal img').evaluate(img=>img.decode());
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>document.querySelectorAll('img').forEach(img=>img.loading='eager'));
       assert.equal(await page.locator('#tl2Dock').isVisible(),false);
       if(viewport.width>760) {
         await page.locator('#tl-header-bar > a[aria-label="TraceLayer home"]').focus();
-        for(const label of ['How It Works','Platform','Pricing','Blog','Log In','Sign Up']) {
+        for(const label of ['How It Works','Pricing','Blog','Log In','Sign Up']) {
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),label);
         }
@@ -115,7 +119,7 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       // Pricing: plain sign-up links, Monthly/Yearly, and Compare plans and Questions opened in place.
       const pricing=page.locator('#pricing');
       assert.equal(await page.locator('#tl-header-links a[href="#pricing"]').innerText(),'Pricing');
-      assert.deepEqual(await page.locator('main ~ .waitlist-area > section').evaluateAll(els=>els.map(el=>el.id)),['demo','pricing']);
+      assert.deepEqual(await page.locator('main > #demo, main ~ .waitlist-area > section').evaluateAll(els=>els.map(el=>el.id)),['demo','pricing']);
       assert.deepEqual(await pricing.locator('.tl-plan h3').allInnerTexts(),['Free','Start','Professional','Enterprise']);
       assert.deepEqual(await pricing.locator('.tl-compare-table thead th[scope="col"]').evaluateAll(els=>els.map(el=>el.textContent)),['What you get','Free','Start','Professional','Enterprise']);
       assert.deepEqual(await pricing.locator('.tl-plan-cta').allInnerTexts(),['Start free','Choose Start','Choose Professional','Talk to us']);
@@ -226,7 +230,7 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await links.isVisible(),false);
       assert.equal(await links.evaluate(el=>el.contains(document.activeElement)),false);
 
-      for(const id of ['team-benefits','platform','pricing']) {
+      for(const id of ['platform','pricing']) {
         await toggle.click();await links.locator(`a[href="#${id}"]`).click();
         assert.equal(await links.isVisible(),false);
         assert.equal(new URL(page.url()).hash,'#'+id);
@@ -303,7 +307,18 @@ test('blog navigation matches homepage layout and mobile disclosure', async t =>
     await page.setViewportSize({width,height:800});
     const home = await measure('index.html');
     for (const file of ['index','brief','report','review']) {
-      assert.deepEqual(await measure('blog/'+file+'.html'), home, file+' at '+width);
+      const blog = await measure('blog/'+file+'.html');
+      // The blog retains Platform, so the first navigation links sit further left.
+      assert.equal(await page.locator('#tl-header-links a').nth(1).textContent(),'Platform');
+      if (width > 760) {
+        const gap = home[3][0] - home[2][0] - home[2][2];
+        assert(Math.abs(blog[3][0] - blog[2][0] - blog[2][2] - gap) < 1);
+      }
+      blog.splice(3,1);
+      // Compare size and styling for How It Works, and full geometry for all other controls.
+      blog[2] = blog[2].slice(1);
+      const expected = home.map((box, i) => i === 2 ? box.slice(1) : box);
+      assert.deepEqual(blog, expected, file+' at '+width);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (width <= 760) {
         const links = page.locator('#tl-header-links');

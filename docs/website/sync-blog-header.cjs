@@ -39,7 +39,10 @@ function sync(check = false) {
   const version = require('node:crypto').createHash('sha256').update(read('blog/style.css')).digest('hex').slice(0, 12);
   for (const file of fs.readdirSync(blog).filter(name => name.endsWith('.html'))) {
     const current = file === 'index.html' ? 'page' : 'location';
-    const menu = header[0].replaceAll('href="#', 'href="https://tracelayer.com/#')
+    // Keep the blog's two existing walkthrough entry points.
+    const menu = header[0]
+      .replace('<a href="#platform">How It Works</a>', '<a href="#team-benefits">How It Works</a>\n        <a href="#platform">Platform</a>')
+      .replaceAll('href="#', 'href="https://tracelayer.com/#')
       .replace('href="blog/"', 'href="index.html" aria-current="' + current + '"');
     const page = read('blog/' + file).toString();
     const block = /<header>[\s\S]*?<\/header>/;
