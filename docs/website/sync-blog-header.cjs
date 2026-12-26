@@ -20,6 +20,21 @@ function sync(check = false) {
   const home = read('index.html').toString();
   const header = home.match(/  <div class="ds-header-wrapper waitlist-theme">[\s\S]*?\n  <\/div>/);
   if (!header) throw Error('Homepage navigation not found');
+  const closing = home.match(/    <div class="ares-closing">[\s\S]*?<!-- waitlist dock -->[\s\S]*?\n  <\/div>/);
+  if (!closing) throw Error('Homepage footer or newsletter missing');
+  const footer = '<div class="waitlist-area waitlist-theme">\n' + closing[0]
+    .replaceAll('href="#', 'href="https://tracelayer.com/#')
+    .replaceAll('href="legal/', 'href="https://tracelayer.com/legal/')
+    .replace('href="blog/"', 'href="index.html"')
+    .replace('assets/e945c26ea88aba90.svg', 'assets/tracelayer-logo.svg')
+    + '\n<script src="waitlist/signup.js"></script>';
+  // The blog has its own sticky header and no orbit hero to observe.
+  const signup = read('waitlist/signup.js').toString()
+    .replace(/  function updateHeader\(\)[\s\S]*?\n  updateHeader\(\);/, '  updateDockVisibility();');
+  emit('waitlist/signup.js', signup);
+  for (const file of ['footer-options/layouts.css', 'platform/style.css', 'assets/6ef15091167b26d0.png']) {
+    emit(file, read(file));
+  }
   for (const file of fs.readdirSync(blog).filter(name => name.endsWith('.html'))) {
     const current = file === 'index.html' ? 'page' : 'location';
     const menu = header[0].replaceAll('href="#', 'href="https://tracelayer.com/#')
@@ -27,7 +42,10 @@ function sync(check = false) {
     const page = read('blog/' + file).toString();
     const block = /<header>[\s\S]*?<\/header>/;
     if (!block.test(page)) throw Error('Missing header in ' + file);
-    emit(file, page.replace(block, () => '<header>\n' + menu + '\n</header>'));
+    const end = /<div class="waitlist-area waitlist-theme">[\s\S]*?<script src="waitlist\/signup.js"><\/script>/;
+    if (!end.test(page)) throw Error('Missing footer in ' + file);
+    emit(file, page.replace(block, () => '<header>\n' + menu + '\n</header>')
+      .replace(end, () => footer));
   }
   for (const file of ['assets/mobile-navigation.js','assets/mobile-layout.css','waitlist/style.css','waitlist/fonts.css']) {
     emit(file, read(file));

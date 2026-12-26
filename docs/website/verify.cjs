@@ -316,3 +316,52 @@ test('blog navigation matches homepage layout and mobile disclosure', async t =>
     }
   }
 });
+
+test('blog closing section matches the homepage and opens the newsletter', async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium', args:['--no-sandbox']});
+  t.after(() => browser.close());
+  const page = await browser.newPage({reducedMotion:'reduce'});
+  page.setDefaultTimeout(5000);
+  await page.route(/^https?:/, route => route.abort());
+  await page.route('https://api.tracelayer.com/waitlist', route =>
+    route.fulfill({json:{number:1, ahead:0}, headers:{'Access-Control-Allow-Origin':'*'}}));
+  async function closing(file) {
+    await page.goto(require('node:url').pathToFileURL(path.join(root,file)).href, {waitUntil:'domcontentloaded'});
+    await page.locator('.ares-closing').scrollIntoViewIfNeeded();
+    return page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.querySelectorAll('.ares-closing img')].map(img => img.decode()));
+      const top = document.querySelector('.ares-closing').getBoundingClientRect().top;
+      return [...document.querySelectorAll('.ares-closing, .ares-closing *')].map(el => {
+        const {x,y,width,height} = el.getBoundingClientRect();
+        const {font,color,letterSpacing} = getComputedStyle(el);
+        return [x,Math.round(y-top),width,height,font,color,letterSpacing];
+      });
+    });
+  }
+  for (const width of [320,390,600,760,768,1024,1440]) {
+    await page.setViewportSize({width,height:800});
+    const home = await closing('index.html');
+    const links = await page.locator('.ares-closing a').evaluateAll(nodes =>
+      nodes.map(a => new URL(a.getAttribute('href').replace(new URL('.', location.href).href, ''), 'https://tracelayer.com/').href));
+    for (const file of ['index','brief','report','review']) {
+      assert.deepEqual(await closing('blog/'+file+'.html'), home, file+' at '+width);
+      assert.equal(await page.locator('footer').count(), 1);
+      assert.deepEqual(await page.locator('.ares-closing a').evaluateAll(nodes =>
+        nodes.map(a => a.getAttribute('href') === 'index.html' ? 'https://tracelayer.com/blog/' : a.href)), links);
+      assert(await page.evaluate(() => [...document.querySelectorAll('.ares-closing a, .newsletter-trigger')].every(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= innerWidth && rect.height > 0;
+      })));
+      if (width !== 390 && width !== 1440) continue;
+      await page.click('.newsletter-trigger');
+      await page.click('#dockJoin');
+      await page.fill('#dockEmail','reader@example.com');
+      await page.click('#dockSend');
+      await page.waitForSelector('#tl2Dock[data-state="done"]');
+      await page.keyboard.press('Escape');
+      assert(await page.locator('#tl2Dock').isHidden());
+      await page.evaluate(() => localStorage.clear());
+    }
+  }
+});

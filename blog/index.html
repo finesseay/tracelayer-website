@@ -10,6 +10,8 @@
   <link rel="icon" href="assets/tracelayer-logo.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="waitlist/style.css">
+  <link rel="stylesheet" href="footer-options/layouts.css">
+  <link rel="stylesheet" href="platform/style.css">
   <link rel="stylesheet" href="assets/mobile-layout.css">
   <script src="assets/mobile-navigation.js" defer></script>
 </head>
@@ -68,10 +70,57 @@
     </a>
   </div>
 </main>
-<footer>
-  <a href="https://tracelayer.com/">TraceLayer home</a>
-  <a href="https://tracelayer.com/legal/privacy.html">Privacy</a>
-  <a href="https://tracelayer.com/legal/terms.html">Terms</a>
-</footer>
+<div class="waitlist-area waitlist-theme">
+    <div class="ares-closing">
+      <section id="waitlist" class="ds-container waitlist-content" aria-labelledby="waitlist-title">
+        <h2 id="waitlist-title" class="ds-text-heading1">Ready when you are.<br>So are our agents.</h2>
+        <a class="ds-btn-primary ds-btn-m" href="https://tracelayer.com/signup" target="_blank" rel="noopener">Sign Up</a>
+      </section>
+
+    <footer class="mars-footer" id="footer">
+      <div class="mars-footer-inner">
+        <div class="mars-footer-grid">
+          <div class="mars-footer-brand">
+            <a class="mars-wordmark" href="https://tracelayer.com/#" aria-label="TraceLayer home"><img src="assets/tracelayer-logo.svg" width="36" height="36" alt="">tracelayer</a>
+            <p>Big ideas. A team to make them happen.</p>
+            <a class="mars-contact" href="mailto:hello@tracelayer.com">hello@tracelayer.com</a>
+            <div class="mars-social"><a href="https://www.linkedin.com/company/143889446/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/tracelayer" target="_blank" rel="noopener noreferrer">X</a></div>
+          </div>
+          <nav class="mars-links" aria-label="Footer product"><h3>Explore</h3><a href="https://tracelayer.com/#team-benefits">How It Works</a><a href="https://tracelayer.com/#platform">Platform</a><a href="index.html">Blog</a><a href="https://tracelayer.com/login" target="_blank" rel="noopener">Log In</a><a href="https://tracelayer.com/signup" target="_blank" rel="noopener">Sign Up</a></nav>
+          <nav class="mars-links" aria-label="Legal"><h3>Legal</h3><a href="https://tracelayer.com/legal/privacy.html">Privacy Policy</a><a href="https://tracelayer.com/legal/terms.html">Terms of Service</a></nav>
+          <div class="mars-newsletter"><h3>Stay in the loop</h3><p>Product news and updates.<br>From our team to yours.</p><button type="button" class="newsletter-trigger" aria-controls="tl2Dock" aria-expanded="false">Subscribe to our newsletter</button></div>
+        </div>
+        <div class="mars-footer-bottom"><a href="mailto:hello@tracelayer.com">Let’s build something.</a><p>Made with ❤️ in Dublin</p><p>© 2026 TraceLayer</p></div>
+      </div>
+
+    </footer>
+      <div class="ares-landscape"><img src="assets/6ef15091167b26d0.png" width="1536" height="1024" alt="Ares Hotel architectural concept, set within a Martian canyon at sunset" loading="lazy"></div>
+    </div>
+</div>
+  <!-- waitlist dock -->
+  <div class="tl2-dock waitlist-theme" id="tl2Dock" data-state="idle" role="region" aria-label="Newsletter subscription" hidden>
+    <div class="waitlist-message" id="waitlist-message" hidden><p id="waitlist-status" role="status" aria-live="polite"></p><a id="waitlist-live" href="https://tracelayer.com/signup" target="_blank" rel="noopener" hidden>Continue on tracelayer.com</a><input id="waitlist-invite" aria-label="Your invite link" readonly hidden></div>
+    <div class="dv dv-idle">
+      <svg class="tl2-dock-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="tlg-dk" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6366F1"></stop><stop offset="1" stop-color="#14B8A6"></stop></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url(#tlg-dk)"></rect><g transform="translate(11 11) scale(1.0833)"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>
+      <button class="tl2-dock-join" id="dockJoin" type="button">subscribe here</button>
+    </div>
+    <div class="dv dv-handoff">
+      <button class="tl2-dock-round" id="dockHandoffBack" type="button" aria-label="Close signup">←</button>
+      <a class="tl2-dock-join" id="dockContinue" href="https://tracelayer.com/signup" target="_blank" rel="noopener">Continue to signup</a>
+    </div>
+    <form class="dv dv-form" id="waitlist-form" novalidate>
+      <button class="tl2-dock-round" id="dockBack" type="button" aria-label="Close signup form">←</button>
+      <input class="tl2-dock-input" id="dockEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="waitlist-status" placeholder="enter your email" aria-label="Email">
+      <button class="tl2-dock-send" id="dockSend" type="submit">Join</button>
+    </form>
+    <div class="dv dv-done">
+      <svg class="tl2-dock-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="tlg-dk-confirmed" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6366F1"></stop><stop offset="1" stop-color="#14B8A6"></stop></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url(#tlg-dk-confirmed)"></rect><g transform="translate(11 11) scale(1.0833)"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>
+      <span class="tl2-dock-done" role="status">You&rsquo;re in — <b>welcome to the founding cohort</b></span>
+      <button class="tl2-dock-round" id="dockCopy" type="button" aria-label="Copy your invite link" title="Copy your invite link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+      </button>
+    </div>
+  </div>
+<script src="waitlist/signup.js"></script>
 </body>
 </html>
