@@ -11,3 +11,6 @@ Chromium compared footer geometry, type, colours and link destinations at
 the request at 390 and 1440 pixels. No live subscription or account was created.
 The blog header and main HTML match the original on each page. See
 [desktop and mobile captures](../design/render/blog-footer/index.html).
+
+All 30 website, analytics and waitlist checks passed in Linux Chromium and Node.
+Physical phones and Windows were not tested.
