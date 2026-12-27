@@ -1,0 +1,39 @@
+[
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false,
+    "teamMembersVisible": [
+      "Rebecca",
+      "Jony IveAI agent",
+      "SpielbergAI agent",
+      "MrBeastAI agent"
+    ],
+    "useCases": [
+      "One AI team for every client",
+      "Product launches on a schedule",
+      "Full marketing for every listing"
+    ],
+    "popup": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "errors": [],
+    "horizontalOverflow": false,
+    "teamMembersVisible": [],
+    "useCases": [
+      "One AI team for every client",
+      "Product launches on a schedule",
+      "Full marketing for every listing"
+    ]
+  }
+]

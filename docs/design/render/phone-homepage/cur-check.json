@@ -1,0 +1,26 @@
+[
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false,
+    "teamMembersVisible": [],
+    "useCases": [],
+    "popup": {
+      "width": 374,
+      "height": 382
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "errors": [],
+    "horizontalOverflow": false,
+    "teamMembersVisible": [],
+    "useCases": []
+  }
+]

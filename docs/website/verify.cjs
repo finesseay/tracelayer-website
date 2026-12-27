@@ -114,6 +114,8 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       await page.locator('#modal .nextframe').click();
       await page.locator('#modal img').evaluate(img=>img.decode());
       await page.keyboard.press('Escape');
+      // The dialog's close event returns focus to the opener after a task; wait so later focus() calls are not undone.
+      await page.waitForFunction(()=>!document.querySelector('#modal').open&&document.activeElement?.matches('#hero-demo .view'));
       await page.evaluate(()=>document.querySelectorAll('img').forEach(img=>img.loading='eager'));
       assert.equal(await page.locator('#tl2Dock').isVisible(),false);
       if(viewport.width>760) {

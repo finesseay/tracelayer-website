@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="platform/style.css">
 <link rel="stylesheet" href="assets/homepage/design.css">
 <link rel="stylesheet" href="assets/homepage/update.css">
+<link rel="stylesheet" href="assets/homepage/phone.css">
 <script defer src="assets/homepage/shared.js"></script>
 <script defer src="assets/homepage/chat.js"></script>
 <script defer src="assets/homepage/page.js"></script>
@@ -69,13 +70,11 @@
     <p class="film-error" hidden>Video playback is unavailable here. <a href="https://tracelayer.com/assets/tracelayer-explainer-subtitled.mp4?v=55f26724476b" target="_blank" rel="noopener noreferrer">Open the film on TraceLayer</a></p>
   </div>
 </section>
-<section id="stories" aria-label="Business examples" aria-roledescription="carousel">
+<section id="stories" aria-labelledby="usecases-title">
    <div class="storytop">
-     <h2>How businesses work<br> with AI agents</h2>
-     <div class="arrows"><button aria-label="Previous example" disabled><i data-icon="left"></i></button><button aria-label="Next example"><i data-icon="right"></i></button></div>
+     <div><h2 id="usecases-title">Three ways to run<br> an AI team</h2><p>One person leads. Three AI agents do the work. Each example shows who it suits, how the team works and how it grows.</p></div>
    </div>
-   <div class="track"></div>
-   <div class="sr" id="announce" aria-live="polite"></div>
+   <ol class="usecases"></ol>
  </section>
  </main>
 <div class="waitlist-area waitlist-theme">

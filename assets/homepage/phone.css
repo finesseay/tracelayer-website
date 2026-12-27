@@ -1,0 +1,96 @@
+/* Phone views: live HTML in place of shrunken desktop screenshots (max-width:600px).
+   Desktop keeps the existing screenshots; these blocks are display:none above 600px. */
+.pv{display:none}
+@media(max-width:600px){
+ .demo.has-pv{aspect-ratio:auto!important;height:auto;background:#f7f9fa}
+ .demo.has-pv picture{display:none}
+ /* Enlarge stays available as a small button in the card header; the full-screen popup shows the phone screenshots */
+ .demo.has-pv>.view{inset:4px 4px auto auto;width:40px;height:40px;border-radius:10px;z-index:2;cursor:zoom-in;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526571' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5M11 8v6M8 11h6'/%3E%3C/svg%3E") center/20px no-repeat}
+ .demo.has-pv>.view:hover{background-color:#edf1f3}
+ .demo .pv .pv-head,.demo .pv .pv-teamhead{padding-right:50px}
+ .demo.has-pv .pv{display:block}
+ .demo .pv img{position:static;inset:auto;height:auto;max-width:none;transition:none}
+ .demo .pv .pv-face{width:32px;height:32px}.demo .pv .pv-faces .pv-face{width:28px;height:28px}
+ .pv{font:400 14px/1.45 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#1d2730;text-align:left}
+ .pv-ai{display:inline-block;font:550 11px/16px Inter,sans-serif;letter-spacing:0;color:#514699;background:#eaeaff;border-radius:5px;padding:0 5px;white-space:nowrap}
+ .pv-face{display:block;flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:#e9ecef}
+
+ /* Hero: the Task chat as it looks on a phone */
+ .pv-head{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;background:#fff;border-bottom:1px solid #dfe5e7;font-size:14px;color:#526571;white-space:nowrap;overflow:hidden}
+ .pv-head svg{width:22px;height:22px;flex:none}.pv-head b{color:#1d2730;font-weight:600}
+ .pv-roster{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#fff;border-bottom:1px solid #dfe5e7;font-size:13px;color:#526571}
+ .pv-roster>span:nth-child(2){white-space:nowrap}
+ .pv-faces{display:flex}.pv-faces .pv-face{width:28px;height:28px;box-shadow:0 0 0 2px #fff}.pv-faces .pv-face+.pv-face{margin-left:-7px}
+ .pv-roster .pv-state{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:550;color:#10695c;background:#e8f5f0;border-radius:99px;padding:2px 9px}
+ .pv-roster .pv-state:before{content:'';width:6px;height:6px;border-radius:50%;background:#10695c}
+ .pv-chat{list-style:none;margin:0;padding:12px 12px 4px;display:flex;flex-direction:column;gap:12px}
+ .pv-msg{display:flex;gap:9px;align-items:flex-start}
+ .pv-msg>div{min-width:0;flex:1}
+ .pv-by{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12px;color:#52616e;line-height:18px}
+ .pv-by b{font-size:13px;font-weight:600;color:#1d2730}
+ .pv-bubble{margin-top:3px;padding:8px 11px;width:fit-content;max-width:100%;background:#fff;border:1px solid #dfe5e7;border-radius:12px}
+ .pv-msg.us{flex-direction:row-reverse}.pv-msg.us .pv-by{justify-content:flex-end}.pv-msg.us .pv-bubble{margin-left:auto;background:#e2f2eb;border-color:#d3e9df}
+ .pv-later{display:none}.next .pv-later{display:flex}.next .pv-first{display:none}
+ .pv-site-card{margin-top:8px;border-radius:12px;overflow:hidden;color:#fff;background:linear-gradient(#22100a33,transparent 40%,#1f0a02b3),url(assets/ares.webp) 62% center/cover;aspect-ratio:16/11;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+ .pv-site-top{display:flex;align-items:center;justify-content:space-between;font:500 11px/1 Inter;letter-spacing:.3em}
+ .pv-site-top .pv-cta{letter-spacing:0;font:600 11px/1 Inter;color:#2b1b12;background:#fbf2e8;border-radius:99px;padding:6px 10px}
+ .pv-site-card small{display:block;font:500 9px/1 Inter;letter-spacing:.14em;opacity:.9;margin-bottom:6px}
+ .pv-site-card strong{display:block;font:500 30px/1 Onest,Arial,sans-serif;letter-spacing:-.05em}
+ .pv-site-card.phone{width:150px;aspect-ratio:9/15;padding:12px 10px;background-position:55% center}
+ .pv-site-card.phone strong{font-size:24px}
+ .pv-site-card.phone .pv-join{align-self:flex-start;margin-top:10px;font:600 11px/1 Inter;color:#2b1b12;background:#fbf2e8;border-radius:99px;padding:7px 11px}
+ .pv-composer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 12px 12px;min-height:44px;padding:0 6px 0 12px;background:#fff;border:1px solid #cdd8dd;border-radius:12px;color:#5e707b}
+ .pv-composer i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#107568;color:#fff}
+ .pv-composer svg{width:18px;height:18px}
+ .composing .pv-composer{color:#1d2730}
+
+ /* Give everyone a role: all four team members */
+ .pv-teamhead{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;background:#fff;border-bottom:1px solid #dfe5e7;font-size:15px;font-weight:600}
+ .pv-teamhead svg{width:18px;height:18px}.pv-teamhead span{margin-left:auto;font-size:12px;font-weight:450;color:#526571}
+ .pv-grid{list-style:none;margin:0;padding:12px 12px 60px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .pv-grid li{background:#fff;border:1px solid #dfe5e7;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+ .pv-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;background:#eef0f3}
+ .pv-grid .portrait-0{object-position:50% 35%}
+ .pv-grid div{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+ .pv-grid b{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+ .pv-grid small{font-size:13px;color:#52616e}
+ .pv-grid em{font-style:normal;font-size:12px;color:#526571;display:flex;align-items:center;gap:6px;margin-top:4px;min-height:18px}
+ .pv-grid em:before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#aab4bb}
+ .pv-grid em .s2{display:none}.next .pv-grid em .s1{display:none}.next .pv-grid em .s2{display:inline}
+ .next .pv-grid em{color:#10695c}.next .pv-grid em:before{background:#10695c}
+
+ /* Popups that remain on phones open full screen (Apple HIG full-screen modal, Material full-screen dialog) */
+ dialog.player{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+ dialog.player[open]{display:flex;flex-direction:column}
+ dialog.player .modal-body{flex:1;min-height:0;display:flex;flex-direction:column}
+ dialog.player .viewport{flex:1;max-height:none;display:flex;align-items:center;background:#fff}
+ dialog.player .viewport img{width:100%;height:auto}
+ dialog.player .viewport.zoomed{display:block}
+ dialog.player .live-stage{flex:1;max-height:none}
+ dialog.player .playerbar{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(max-width:374px){.pv-roster .pv-state{display:none}.pv-by time{display:none}}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+ .pv-later.pv-in{animation:pvIn .35s ease-out}
+}
+@keyframes pvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Use cases: three ways to run an AI team */
+#stories .usecases{width:var(--content);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0}
+#stories .storytop{width:var(--content)}
+#stories .storytop p{max-width:30em;color:#d5d9ec;font-size:17px;margin-top:14px}
+.usecase{background:#ffffff0d;border:1px solid #ffffff21;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.usecase .who{font:550 13px/1.4 'DM Sans',sans-serif;color:var(--mint);letter-spacing:.01em}
+.usecase h3{font:500 26px/1.15 Onest,Arial,sans-serif!important;letter-spacing:-.04em!important;margin-top:6px!important}
+.usecase .for{color:#d5d9ec;font-size:15px;margin-top:10px!important}
+.usecase .crew{display:grid;gap:8px;list-style:none;margin:0;padding:14px 0;border-block:1px solid #ffffff1f}
+.usecase .crew li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.usecase .crew img{width:34px;height:34px;border-radius:9px;object-fit:cover;object-position:50% 20%;flex:none}
+.usecase .crew b{font-weight:600}.usecase .crew small{display:block;color:#c9cee3;font-size:13px}
+.usecase .crew .agent-tag{display:inline-block;margin-left:6px;vertical-align:1px;font:550 11px/16px Inter,sans-serif;padding:0 5px;color:#edebff;background:#b9afff29;border-radius:5px}
+.usecase h4{font:600 14px/1.4 'DM Sans',sans-serif;margin:0 0 6px;color:#fff}
+.usecase .how ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;color:#e3e6f3}
+.usecase .scale{margin-top:auto;background:#aceedc14;border-radius:12px;padding:12px 14px}
+.usecase .scale p{font-size:15px;color:#e3e6f3;margin:0}
+@media(max-width:1100px){#stories .usecases{grid-template-columns:1fr;max-width:640px}#stories .storytop{max-width:640px}}
+@media(max-width:600px){.usecase{padding:18px;gap:14px}.usecase h3{font-size:23px!important}#stories .storytop p{font-size:16px}#stories .usecases{gap:16px}}

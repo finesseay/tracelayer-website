@@ -5,6 +5,38 @@ const option={sub:'The easiest way to add AI employees to your business.',demo:'
  ['See what needs your approval','Check which Tasks are in progress and which need you. Read the draft email, ask for a change and decide when it can go out.']
  ]}
 document.body.dataset.demo=option.demo
+const phone=matchMedia('(max-width:600px)')
+const face=(src,cls='')=>'<img class="pv-face'+(cls?' '+cls:'')+'" src="'+src+'" alt="" loading="lazy">'
+const crewPhoto={rebecca:'assets/homepage/assets/rebecca.webp',jony:'assets/homepage/media/p2.webp',spielberg:'assets/homepage/media/p7.webp',mrbeast:'assets/homepage/media/p8.webp'}
+const ai='<span class="pv-ai">AI agent</span>'
+const mark='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="tlg-pv" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6366F1"></stop><stop offset="1" stop-color="#14B8A6"></stop></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url(#tlg-pv)"></rect><g transform="translate(11 11) scale(1.0833)"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>'
+function msg(who,name,meta,text,extra='',cls=''){
+ return '<li class="pv-msg'+(cls?' '+cls:'')+'">'+face(crewPhoto[who])+'<div><div class="pv-by"><b>'+name+'</b>'+meta+'</div><div class="pv-bubble">'+text+'</div>'+extra+'</div></li>'
+}
+const siteCard='<div class="pv-site-card" role="img" aria-label="Website preview: Ares Hotel homepage, Wake up on Mars, with a Join the list button beside the menu"><div class="pv-site-top"><span>ARES</span><span class="pv-cta">Join the list</span></div><div><small>ARES HOTEL / VALLES MARINERIS</small><strong>Wake up<br>on Mars.</strong></div></div>'
+const phoneCard='<div class="pv-site-card phone" role="img" aria-label="Phone preview: Ares Hotel homepage with the Join the list button below the headline"><div class="pv-site-top"><span>ARES</span></div><div><small>ARES HOTEL</small><strong>Wake up<br>on Mars.</strong><span class="pv-join">Join the list</span></div></div>'
+function phoneSite(){
+ return '<div class="pv pv-site"><div class="pv-head">'+mark+'<span>Ares Hotel</span><span aria-hidden="true">›</span><b>Website launch</b></div>'
+ +'<div class="pv-roster"><span class="pv-faces">'+face(crewPhoto.rebecca)+face(crewPhoto.jony)+face(crewPhoto.spielberg)+face(crewPhoto.mrbeast)+'</span><span>1 person · 3 AI agents</span><span class="pv-state">Review</span></div>'
+ +'<ol class="pv-chat" aria-label="Task chat: Rebecca and three AI agents">'
+ +msg('rebecca','Rebecca (You)','<span>Project Manager</span><time>9:12 am</time>','Lead with the hotel at sunset. Make the waitlist easy to find.','','us pv-first')
+ +msg('spielberg','Spielberg',ai+'<span>Story</span><time>9:14 am</time>','Headline: “Wake up on Mars.”','','pv-first')
+ +msg('jony','Jony Ive',ai+'<span>Design</span><time>9:15 am</time>','Here’s the new homepage. I put the signup button beside the menu.',siteCard,'pv-first')
+ +msg('mrbeast','MrBeast',ai+'<span>Campaign</span><time>9:16 am</time>','The launch posts all point to the waitlist.')
+ +msg('rebecca','Rebecca (You)','<span>Project Manager</span><time>9:18 am</time>','Show me how that works on a phone.','','us pv-later')
+ +msg('jony','Jony Ive',ai+'<span>Design</span><time>9:19 am</time>','Here’s the phone layout. The signup button sits below the headline.',phoneCard,'pv-later')
+ +'</ol><div class="pv-composer" aria-hidden="true"><span>Message the team…</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div>'
+}
+function phoneTeam(){
+ const card=(who,name,role,s1,s2,agent=true,id='')=>'<li><img class="'+id+'" src="'+crewPhoto[who]+'" alt="" loading="lazy"><div><b>'+name+(agent?ai:'')+'</b><small>'+role+'</small><em><span class="s1">'+s1+'</span><span class="s2">'+s2+'</span></em></div></li>'
+ return '<div class="pv pv-team"><div class="pv-teamhead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team<span>1 person · 3 AI agents</span></div><ul class="pv-grid" aria-label="Team: Rebecca and three AI agents">'
+ +card('rebecca','Rebecca','Project Manager','Leads the launch','Checking the launch plan',false,'portrait-0')
+ +card('jony','Jony Ive','Design','Website','Testing the layout')
+ +card('spielberg','Spielberg','Story','Launch post','Drafting the post')
+ +card('mrbeast','MrBeast','Campaign','Campaign plan','Choosing a shot')
+ +'</ul></div>'
+}
+
 $('#platform').innerHTML=option.platform
 const labels=[
  ['Team','Rebecca is the Project Manager. Jony Ive, MrBeast and Spielberg are the AI agents.','Rebecca checks the launch plan while the AI agents test the layout, draft the post and choose a shot.'],
@@ -18,7 +50,8 @@ function demoHTML(name,title,description,hero=false){
    let src='assets/homepage/media/'+name+n+'.webp'
    return '<picture>'+('<source media="(max-width:600px)" srcset="assets/homepage/media/m'+name+n+'.webp">')+'<img class="'+(n?'two':'one')+'" '+(hero?'fetchpriority="'+(n?'auto':'high')+'"':'loading="lazy"')+' alt="'+(n?'':description)+'" src="'+src+'"></picture>'
  }
- return '<div class="demo" data-name="'+name+'"><button class="view" aria-label="Enlarge '+title+' example"'+(name==='agents'?' aria-description="'+description+'"':'')+'>'+frame(0)+frame(1)+'</button><button class="play" aria-label="Pause demo"></button></div>'
+ const pv=name==='site'?phoneSite():name==='agents'?phoneTeam():''
+ return '<div class="demo'+(pv?' has-pv':'')+'" data-name="'+name+'"><button class="view" aria-label="Enlarge '+title+' example"'+(name==='agents'?' aria-description="'+description+'"':'')+'>'+frame(0)+frame(1)+'</button>'+pv+'<button class="play" aria-label="Pause demo"></button></div>'
 }
 $('#hero-demo').innerHTML=demoHTML(option.demo,option.topic,option.label,true)
 $('#features').innerHTML=option.features.map(([title,copy],i)=>'<article class="feature" id="'+['roles','conversation','knowledge','management'][i]+'"><div class="copy"><h3>'+title+'</h3><p>'+copy+'</p></div>'+demoHTML(['agents','chat','knowledge','board'][i],labels[i][0],labels[i][1])+'</article>').join('')
@@ -37,7 +70,7 @@ function player(title,sources,descs,current=0,autoplay=false){
    if(running)timer=setTimeout(()=>{if(current===sources.length-1){running=false;refresh()}else{current++;draw()}},4800)
  }
  function draw(){
-  enlarge(false);wrap.scrollTop=0;image.src='assets/homepage/media/'+sources[current]+'.webp';image.alt=descs[current]
+  enlarge(false);wrap.scrollTop=0;image.src='assets/homepage/media/'+(phone.matches&&/^(agents|board|knowledge|site)[01]$/.test(sources[current])?'m':'')+sources[current]+'.webp';image.alt=descs[current]
   $('.playerbar p').textContent=(current+1)+' / '+sources.length+' · '+descs[current];refresh()
  }
  function change(d){running=false;current=(current+sources.length+d)%sources.length;draw()}
@@ -56,57 +89,39 @@ all('.demo:not(.team-chat)').forEach((el,i)=>{
  if(!i)el.insertAdjacentHTML('beforeend','<span class="typing" aria-hidden="true"></span><span class="press" aria-hidden="true"></span>')
  const typing=$('.typing',el)
  function clearType(){el.classList.remove('sending','composing');if(typing)typing.textContent=''}
- function switchState(){clearType();el.classList.toggle('next');time=0}
+ function switchState(){clearType();el.classList.toggle('next');time=0;all('.pv-later',el).forEach(x=>{x.classList.remove('pv-in');void x.offsetWidth;x.classList.add('pv-in')})}
+ const ready=()=>(phone.matches&&el.classList.contains('has-pv'))||$('.two',el).naturalWidth
  function update(){icon(toggle,running?'pause':'play');toggle.setAttribute('aria-label',(running?'Pause ':'Play ')+titles[i]+' demo')}
  update();demoObs.observe(el)
- toggle.onclick=()=>{running=!running;if(running&&$('.two',el).naturalWidth)switchState();update()}
+ toggle.onclick=()=>{running=!running;if(running&&ready())switchState();update()}
  motion.addEventListener('change',()=>{running=!motion.matches;clearType();time=0;update()})
  setInterval(()=>{if(!running||!film.paused||!el.inViewport||document.hidden||modal.open)return;time+=200;if(typing&&!el.classList.contains('next')&&time>=3200){
  el.classList.add('composing')
  typing.textContent=follow.slice(0,Math.ceil(follow.length*(time-3000)/2650))
  el.classList.toggle('sending',time>=6600)
  }
- if(time>=interval&&$('.two',el).naturalWidth)switchState()},200)
+ if(time>=interval&&ready())switchState()},200)
  $('.view',el).onclick=()=>player(titles[i],[name+'0',name+'1'],i?labels[i-1].slice(1):[option.label,option.end],+el.classList.contains('next'))
 })
-const stories=[
- ['Lark House','A hotel builds a booking page and checks which weekends still need guests.',[[2,'Jony Ive','Web design'],[7,'Spielberg','Copywriting']],['booking0','campaign0','weekly0'],['Jony builds a booking page around the view from the cabins.','Spielberg drafts an email for guests about the three-night offer.','MrBeast checks which dates still need bookings.']],
- ['Folio Studio','A fashion label turns one lookbook into five days of social posts.',[[7,'Spielberg','Copywriting'],[2,'Jony Ive','Design']],['s1','social0','social1'],['Folio wants a week of posts for the launch of a new jacket.','Spielberg plans five posts, each with a different story.','Jony pairs the opening line with the campaign photograph.']],
- ['Hedge & Firth','A landscape team finds architects to partner with and drafts an introduction.',[[0,'Rebecca','Project Manager'],[8,'MrBeast','Partnerships']],['s2','partners0','partners1'],['The team wants to work with architects who design small courtyards.','MrBeast identifies three local studios and a recent project for each one.','MrBeast drafts a note about the Brick Lane courtyard for the team to review.']],
- ['Fieldwork Agency','An agency spots a drop in mobile enquiries and drafts a client update.',[[1,'MrBeast','Growth'],[0,'Rebecca','Project Manager']],['s3','client0','client1'],['The agency asks for a weekly check across client projects.','MrBeast checks three client accounts for changes.','MrBeast prepares a short client update and flags the decision.']]
+const useCases=[
+ {who:'Marketing agencies',name:'One AI team for every client',for:'For an agency that runs many client brands with a small staff. Example: Fieldwork Agency.',
+  crew:[['rebecca','Rebecca','Account lead',false],['mrbeast','MrBeast','Performance'],['spielberg','Spielberg','Copy'],['jony','Jony Ive','Design']],
+  how:['The agency saves its rules once in Guidance: tone, approval steps and the report format. Every client follows them.','Each client gets its own channel with its brand rules and files.','Every Monday, MrBeast checks each client’s results. Spielberg and Jony draft the posts and pages. Rebecca approves them in Review.'],
+  scale:'A new client is a new channel. The agency rules already apply, so the same team takes on the work without a new hire.'},
+ {who:'Online shops',name:'Product launches on a schedule',for:'For a brand that sells online and adds new products often. Example: Folio Studio.',
+  crew:[['rebecca','Rebecca','Founder',false],['jony','Jony Ive','Product pages'],['spielberg','Spielberg','Product copy'],['mrbeast','MrBeast','Launch campaign']],
+  how:['Rebecca adds the product photos and notes to a Task.','Jony builds the product page. Spielberg writes the description and the launch email. MrBeast plans the posts.','Rebecca reviews the page, email and posts together, asks for changes in the same chat and approves them.'],
+  scale:'Each new product or market is one more Task on the board. Rules on sizing, returns and tone are saved once and checked every time.'},
+ {who:'Estate agencies',name:'Full marketing for every listing',for:'For an office where several brokers share one marketing team. Example: Quayside Homes.',
+  crew:[['rebecca','Rebecca','Office lead',false],['jony','Jony Ive','Listing pages'],['spielberg','Spielberg','Descriptions'],['mrbeast','MrBeast','Buyer outreach']],
+  how:['A broker starts a listing Task with the photos and floor plan.','Jony lays out the listing page. Spielberg writes the description. MrBeast drafts the posts and the email to matching buyers.','The office’s required wording is saved once, so the team checks every listing before the broker approves it.'],
+  scale:'A new broker joins the Space and works with the same AI team. More listings mean more Tasks, not more marketing hires.'}
 ]
-stories.unshift(stories.pop())
-const track=$('.track'),[back,next]=all('.arrows button')
-function castMember([id,name,role]){
- const manager=id===0
- const photo=manager?'assets/homepage/assets/rebecca.webp':'assets/homepage/media/p'+id+'.webp'
- const tag=manager?'':'<span class="agent-tag">AI agent</span>'
- return '<div><img loading="lazy" class="portrait-'+id+'" src="'+photo+'" alt=""><span>'+name+tag+'<small>'+role+'</small></span></div>'
-}
-track.innerHTML=stories.map(([name,headline,cast],i)=>'<article class="story" aria-label="'+name+', '+(i+1)+' of 4"><button class="cover" aria-label="Play '+name+' example"><img loading="lazy" src="assets/homepage/media/s'+((i+3)%4)+'.webp" alt=""><span>'+svg.play+'</span></button><div class="story-detail"><div><h3>'+headline+'</h3><p>'+name+'</p></div><div class="cast">'+cast.map(castMember).join('')+'</div></div></article>').join('')
-const items=all('.story')
-let at=0
-function setCurrent(i){
- at=i;back.disabled=i===0;next.disabled=i===items.length-1
- items.forEach((s,j)=>{s.classList.toggle('current',i===j)})
- $('#announce').textContent=stories[i][0]+', '+(i+1)+' of 4'
-}
-function distance(){return items[1].offsetLeft-items[0].offsetLeft}
-function select(i,now=false){
- i=Math.min(items.length-1,Math.max(0,i));setCurrent(i)
- track.scrollTo({left:distance()*i,behavior:now||motion.matches?'instant':'smooth'})
-}
-let wait
-track.addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>setCurrent(Math.max(0,Math.min(3,Math.round(track.scrollLeft/distance())))),110)},{passive:true})
-items.forEach((item,i)=>{
- const b=$('.cover',item)
- b.onclick=()=>{if(at!==i){select(i);return}const [name,,,srcs,desc]=stories[i];player(name,srcs,desc,0,true)}
- b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))select(i,true)})
-})
-$('#stories').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();select(at+(e.key==='ArrowRight'?1:-1));$('.cover',items[at]).focus({preventScroll:true})})
-back.onclick=()=>select(at-1);next.onclick=()=>select(at+1);setCurrent(0)
-
-window.addEventListener('resize',()=>select(at,true))
+const crewPhotoOf=w=>crewPhoto[w]
+$('.usecases').innerHTML=useCases.map(c=>'<li class="usecase"><div><p class="who">'+c.who+'</p><h3>'+c.name+'</h3><p class="for">'+c.for+'</p></div>'
+ +'<ul class="crew" aria-label="The team">'+c.crew.map(([w,n,r,agent=true])=>'<li><img src="'+crewPhotoOf(w)+'" alt="" loading="lazy"><span><b>'+n+'</b>'+(agent?'<span class="agent-tag">AI agent</span>':'')+'<small>'+r+'</small></span></li>').join('')+'</ul>'
+ +'<div class="how"><h4>How the team works</h4><ol>'+c.how.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'
+ +'<div class="scale"><h4>How it scales</h4><p>'+c.scale+'</p></div></li>').join('')
 
 const film=$('#explainer-video'),filmPoster=$('.film-poster')
 function playMovie(){

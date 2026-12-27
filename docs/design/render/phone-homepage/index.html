@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage on phones: current screen and proposed mockup</title>
+<style>
+@font-face{font-family:Inter;src:url(../../../../assets/homepage/fonts/inter.woff2);font-weight:100 900}
+:root{font:400 15px/1.6 Inter,Arial,sans-serif;color:#1d2730;background:#f7f9fa}
+body{margin:0}
+header{background:#101626;color:#edf1ff;padding:28px 24px}
+header .in,main{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font:500 17px/1 Outfit,Inter,sans-serif;margin-bottom:18px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.03em;margin:0 0 8px;font-weight:600}
+header p{margin:0;color:#c9cee3;max-width:52em}
+main{padding:24px}
+section{background:#fff;border:1px solid #dfe5e7;border-radius:14px;padding:20px;margin-bottom:20px}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+section>p{margin:0 0 16px;color:#526571;max-width:60em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pair.phone{max-width:820px}
+figure{margin:0;min-width:0}
+figcaption{font-weight:600;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+figcaption span{font-weight:550;font-size:12px;border-radius:99px;padding:1px 9px}
+.cur span{background:#eef0f3;color:#526571}.pro span{background:#eaeaff;color:#514699}
+figure img{width:100%;height:auto;border:1px solid #dfe5e7;border-radius:10px;display:block;background:#fff}
+figure img+img{margin-top:10px}
+.live{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.live iframe{width:390px;height:780px;border:1px solid #cdd8dd;border-radius:24px;background:#fff;max-width:100%}
+.live ul{max-width:520px;margin:0;padding-left:18px}
+.live li{margin-bottom:6px}
+.why{display:grid;gap:10px}
+.why div{background:#f7f9fa;border-radius:10px;padding:12px 14px}
+.why b{display:block;margin-bottom:2px}
+a{color:#10695c}
+@media(max-width:600px){main{padding:12px}section{padding:14px}.pair{gap:8px}figcaption{font-size:12px;flex-wrap:wrap;gap:4px}h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="in">
+<div class="brand"><svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TraceLayer"><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect width="48" height="48" rx="14.4" fill="url(#g)"/><g transform="translate(11 11) scale(1.0833)"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>tracelayer</div>
+<h1>Homepage on phones: current screen and proposed mockup</h1>
+<p>Phone renders are at 390px wide. Desktop renders are at 1440px wide. "Current screen" is the live source of tracelayer.com. "Proposed mockup" is the same source with the changes for this Task. Nothing is deployed.</p>
+</div></header>
+<main>
+
+<section>
+<h2>Try the proposed homepage at phone width</h2>
+<p>This is the proposed page running in a 390px frame. The team chat changes to its second step by itself, or when you tap the play button.</p>
+<div class="live">
+<iframe src="../../../../index.html#main" title="Proposed homepage at 390px" loading="lazy"></iframe>
+<ul>
+<li><b>Top of the page:</b> a phone-sized Task chat replaces the shrunken desktop screenshot. Rebecca and the three AI agents (Spielberg, Jony and MrBeast) each post in one conversation. Jony's message includes the website preview, which you can read without zooming.</li>
+<li><b>Give everyone a role:</b> the Team card shows all 4 people. Rebecca is the person. Jony, Spielberg and MrBeast are marked "AI agent". Each card shows what that person is working on.</li>
+<li><b>Popup:</b> on phones, every popup opens full screen with the phone-sized image. Tapping the chat or the Team card no longer opens it, because you can already read both on the page. A small zoom button in each card's header opens it.</li>
+<li><b>Use cases:</b> "Three ways to run an AI team" replaces the "How businesses work" carousel.</li>
+<li><b>Desktop:</b> the hero and the Team card are unchanged (the 1440px renders match the current site pixel for pixel). The use cases show as three columns.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>1. Top of the page: the team at work (phone)</h2>
+<p>Now: Rebecca's message and a cropped website. No AI agent appears. Proposed: Rebecca and three AI agents in one chat, with a readable preview. The second step shows Rebecca's follow-up and Jony's phone layout.</p>
+<div class="pair phone">
+<figure class="cur"><figcaption>Current screen <span>390px</span></figcaption><img src="cur390-hero.png" alt="Current phone hero: one message from Rebecca and a cropped website preview"></figure>
+<figure class="pro"><figcaption>Proposed mockup <span>390px</span></figcaption><img src="pro390-hero.png" alt="Proposed phone hero: Rebecca, Spielberg, Jony and MrBeast in one chat"><img src="pro390n-hero.png" alt="Proposed phone hero, second step: Rebecca asks for the phone layout and Jony shares it"></figure>
+</div>
+</section>
+
+<section>
+<h2>2. Give everyone a role (phone)</h2>
+<p>Now: the Team card is cut off after Rebecca and Jony. Proposed: all 4 team members in a 2 by 2 grid. Each AI agent is marked "AI agent". The second step shows what each one is doing.</p>
+<div class="pair phone">
+<figure class="cur"><figcaption>Current screen <span>390px</span></figcaption><img src="cur390-roles.png" alt="Current Team card showing only Rebecca and Jony"></figure>
+<figure class="pro"><figcaption>Proposed mockup <span>390px</span></figcaption><img src="pro390-roles.png" alt="Proposed Team card with Rebecca, Jony, Spielberg and MrBeast"><img src="pro390n-roles.png" alt="Proposed Team card, second step, with a status for each person"></figure>
+</div>
+</section>
+
+<section>
+<h2>3. The popup (phone)</h2>
+<p>Now: the popup shrinks the full desktop screenshot, so you cannot read the chat or the preview. Proposed: the popup fills the screen and uses the phone-sized image. It opens from the small zoom button only, so scrolling past the chat never opens it by accident. Website redesign and Knowledge are shown.</p>
+<div class="pair phone">
+<figure class="cur"><figcaption>Current screen <span>390px</span></figcaption><img src="cur390-popup.png" alt="Current Website redesign popup with a shrunken desktop screenshot"></figure>
+<figure class="pro"><figcaption>Proposed mockup <span>390px</span></figcaption><img src="pro390-popup.png" alt="Proposed full-screen Website redesign popup"><img src="pro390-popup3.png" alt="Proposed full-screen Knowledge popup with a readable phone image"></figure>
+</div>
+</section>
+
+<section>
+<h2>4. Use cases (phone)</h2>
+<p>Each use case gives a name, who it is for, the team, how the team works and how it scales.</p>
+<div class="pair phone">
+<figure class="cur"><figcaption>Current screen <span>390px</span></figcaption><img src="cur390-stories.png" alt="Current How businesses work carousel"></figure>
+<figure class="pro"><figcaption>Proposed mockup <span>390px</span></figcaption><img src="pro390-stories.png" alt="Proposed Three ways to run an AI team, stacked"></figure>
+</div>
+</section>
+
+<section>
+<h2>5. Desktop: no change to the hero or the Team card. The use cases change.</h2>
+<p>The hero and Team card renders at 1440px are identical to the current site.</p>
+<div class="pair">
+<figure class="cur"><figcaption>Current screen <span>1440px</span></figcaption><img src="cur1440-hero.png" alt="Current desktop hero"><img src="cur1440-roles.png" alt="Current desktop Team"><img src="cur1440-stories.png" alt="Current desktop carousel"></figure>
+<figure class="pro"><figcaption>Proposed mockup <span>1440px</span></figcaption><img src="pro1440-hero.png" alt="Proposed desktop hero, unchanged"><img src="pro1440-roles.png" alt="Proposed desktop Team, unchanged"><img src="pro1440-stories.png" alt="Proposed desktop use cases in three columns"></figure>
+</div>
+</section>
+
+<section>
+<h2>Why these three use cases</h2>
+<div class="why">
+<div><b>Marketing agencies (John's choice)</b>One AI team works for every client. Agency rules are saved once in Guidance. Each client has a channel with its own brand rules. Adding a client means adding a channel, not hiring.</div>
+<div><b>Online shops</b>Online brands already put together agents for creative and store work so they can add capacity without hiring (<a href="https://www.polaranalytics.com/post/best-ai-agents-for-ecommerce" target="_blank" rel="noopener noreferrer">Polar Analytics</a>, <a href="https://www.salesmate.io/ai-agents/ecommerce-industry-survey-report/" target="_blank" rel="noopener noreferrer">Salesmate survey</a>). The work is product pages, copy and launch campaigns. That matches the design, story and campaign roles the homepage already shows.</div>
+<div><b>Estate agencies</b>About 97% of brokerages use AI, and workflow automation is the top planned expansion (<a href="https://www.housingwire.com/articles/real-estate-brokerage-ai-adoption-hits-a-tipping-point-as-holdouts-disappear/" target="_blank" rel="noopener noreferrer">HousingWire</a>). Several brokers share one marketing team, so this example shows people and AI working together. Each listing needs a page, a description and outreach.</div>
+<div><b>Not chosen</b>Recruiting and accounting firms are also adopting agents (<a href="https://www.bullhorn.com/grid/2026-industry-trends/report/" target="_blank" rel="noopener noreferrer">Bullhorn</a>, <a href="https://www.cpapracticeadvisor.com/2026/11/16/ai-use-in-accounting-firms-surges-78-with-39-higher-revenue-per-employee/193930/" target="_blank" rel="noopener noreferrer">CPA Practice Advisor</a>). Their work does not match the design, story and campaign roles on the page, so the same team could not appear in every example.</div>
+<div><b>What we did not copy from hyperagent.com</b>We do not use "hired AI employees", named agent personas with role tags, "How [business] … with AI agents" titles or invented revenue figures. Each card follows its own order: who it is for, then the team, then how the team works, then how it scales. Example businesses (Fieldwork Agency, Folio Studio, Quayside Homes) are made up. The first two are names the site already uses.</div>
+</div>
+</section>
+</main>
+</body></html>
