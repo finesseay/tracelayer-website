@@ -115,7 +115,37 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       await page.locator('#modal img').evaluate(img=>img.decode());
       await page.keyboard.press('Escape');
       // The dialog's close event returns focus to the opener after a task; wait so later focus() calls are not undone.
-      await page.waitForFunction(()=>!document.querySelector('#modal').open&&document.activeElement?.matches('#hero-demo .view'));
+      await page.waitForFunction(()=>!document.querySelector('#modal .viewport')&&!document.querySelector('#modal').open&&document.activeElement?.matches('#hero-demo .view'));
+      const examples=page.locator('#stories .story');
+      assert.equal(await examples.count(),3);
+      assert.equal(new Set(await examples.locator('.cast img').evaluateAll(imgs=>imgs.map(img=>img.src))).size,9);
+      assert.match(await examples.first().innerText(),/Dave Gerhardt/);
+      const forward=page.getByRole('button',{name:'Next example'});
+      for(let i=0;i<3;i++){
+        if(i)await forward.click();
+        const example=examples.nth(i);
+        await example.locator('.cover').scrollIntoViewIfNeeded();
+        assert.equal(await example.locator('.agent-tag').count(),3);
+        assert(await example.evaluate(el=>el.classList.contains('current') && el.getBoundingClientRect().right<=innerWidth));
+        await example.locator('.cover').click();
+        const dialog=page.locator('#modal.story-player');
+        assert.equal(await dialog.locator('.play-story').getAttribute('aria-label'),'Play story');
+        if(viewport.width===390)assert.equal((await dialog.boundingBox()).height,viewport.height);
+        await page.keyboard.press('ArrowRight');
+        await dialog.locator('.nextframe').click();
+        const names=await dialog.locator('.example-chat b').allTextContents();
+        assert.deepEqual(names,['Rebecca',...await example.locator('.cast div > span').evaluateAll(list=>list.map(el=>el.firstChild.textContent))]);
+        assert(await dialog.locator('.example-chat').evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+        await dialog.locator('.zoom').click();
+        assert.equal(await dialog.locator('.zoom').getAttribute('aria-label'),'Zoom out');
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(()=>!document.querySelector('#modal .viewport')&&document.activeElement?.matches('.current .cover'));
+      }
+      assert(await forward.isDisabled());
+      await page.keyboard.press('ArrowLeft');
+      assert(await examples.nth(1).evaluate(el=>el.classList.contains('current')));
+      await page.getByRole('button',{name:'Previous example'}).click();
+      assert(await examples.first().evaluate(el=>el.classList.contains('current')));
       await page.evaluate(()=>document.querySelectorAll('img').forEach(img=>img.loading='eager'));
       assert.equal(await page.locator('#tl2Dock').isVisible(),false);
       if(viewport.width>760) {

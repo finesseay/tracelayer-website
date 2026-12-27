@@ -70,11 +70,16 @@
     <p class="film-error" hidden>Video playback is unavailable here. <a href="https://tracelayer.com/assets/tracelayer-explainer-subtitled.mp4?v=55f26724476b" target="_blank" rel="noopener noreferrer">Open the film on TraceLayer</a></p>
   </div>
 </section>
-<section id="stories" aria-labelledby="usecases-title">
+<section id="stories" aria-labelledby="usecases-title" aria-roledescription="carousel">
    <div class="storytop">
-     <div><h2 id="usecases-title">Three ways to run<br> an AI team</h2><p>One person leads. Three AI agents do the work. Each example shows who it suits, how the team works and how it grows.</p></div>
+     <h2 id="usecases-title">Three ways to run<br> an AI team</h2>
+     <div class="arrows">
+       <span id="announce" aria-live="polite" aria-atomic="true"></span>
+       <button aria-label="Previous example" disabled><i data-icon="left"></i></button>
+       <button aria-label="Next example"><i data-icon="right"></i></button>
+     </div>
    </div>
-   <ol class="usecases"></ol>
+   <div class="track"></div>
  </section>
  </main>
 <div class="waitlist-area waitlist-theme">

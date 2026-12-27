@@ -13,9 +13,26 @@
       "MrBeastAI agent"
     ],
     "useCases": [
-      "One AI team for every client",
-      "Product launches on a schedule",
-      "Full marketing for every listing"
+      "Give each client an AI marketing team",
+      "Turn one lookbook into a product launch",
+      "Get every listing ready for viewings"
+    ],
+    "teams": [
+      [
+        "Dave Gerhardt",
+        "Rachel Karten",
+        "Wil Reynolds"
+      ],
+      [
+        "Nik Sharma",
+        "Joanna Wiebe",
+        "Val Geisler"
+      ],
+      [
+        "Harry Dry",
+        "Jasmine Star",
+        "Josh Braun"
+      ]
     ],
     "popup": {
       "width": 390,
@@ -31,9 +48,26 @@
     "horizontalOverflow": false,
     "teamMembersVisible": [],
     "useCases": [
-      "One AI team for every client",
-      "Product launches on a schedule",
-      "Full marketing for every listing"
+      "Give each client an AI marketing team",
+      "Turn one lookbook into a product launch",
+      "Get every listing ready for viewings"
+    ],
+    "teams": [
+      [
+        "Dave Gerhardt",
+        "Rachel Karten",
+        "Wil Reynolds"
+      ],
+      [
+        "Nik Sharma",
+        "Joanna Wiebe",
+        "Val Geisler"
+      ],
+      [
+        "Harry Dry",
+        "Jasmine Star",
+        "Josh Braun"
+      ]
     ]
   }
 ]

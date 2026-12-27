@@ -12,6 +12,22 @@ Open `index.html` in this folder for the "Current screen" and "Proposed mockup" 
 - `cur1440-hero.png`/`pro1440-hero.png` and `cur1440-roles.png`/`pro1440-roles.png` are byte-identical: desktop does not change there.
 - `website-check.log`: `node --test docs/website/verify.cjs` with git history, 13 of 13 pass.
   The 1440px keyboard test had a timing race (main too): the popup's close event returned focus to its opener after
-  the test had moved focus. The test now waits for the popup to finish closing. Six runs in a row pass.
+  the test had moved focus. The test now waits for the popup to finish closing.
 
 Not deployed. The operator reviews and deploys.
+
+## Photo carousel revision
+
+The before* images are the stacked and column views from 6f860a2, the previous review and main at the start of this revision.
+The three business photos are the original s3, s1 and s0 covers. The nine JPEGs match the
+TraceLayer app's expert library in apps/web/src/assets/experts. The source record in
+docs/reality/2026-12-19-expert-portraits.md in the app repository does not establish
+permission for public marketing use. The example messages are written for this demo.
+They are not quotations or endorsements.
+
+For each width the stories, shop and estate PNGs show the three carousel positions.
+The example PNG shows the marketing chat after the third agent replies. Local Chromium
+emulation covered swipe, mouse, arrow keys, pause, Escape, reduced motion and focus
+return. The updated website checks wait for the close handler to clear the old dialog
+before moving focus. The original hero and Team images are unchanged. No physical
+phone or Safari testing was performed.

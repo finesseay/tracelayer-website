@@ -28,7 +28,24 @@ const prefix=process.env.PREFIX||'pro';
       await shot('stories','#stories');
       const record={viewport,errors,horizontalOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
       record.teamMembersVisible=await page.evaluate(()=>[...document.querySelectorAll('#roles .pv-grid li')].filter(li=>li.offsetParent).map(li=>li.querySelector('b').textContent));
-      record.useCases=await page.evaluate(()=>[...document.querySelectorAll('#stories .usecase h3')].map(h=>h.textContent));
+      record.useCases=await page.evaluate(()=>[...document.querySelectorAll('#stories .story h3')].map(h=>h.textContent));
+      if(prefix==='pro'){
+        const next=page.getByRole('button',{name:'Next example'});
+        record.teams=await page.locator('.story .cast').evaluateAll(casts=>casts.map(cast=>[...cast.querySelectorAll('div > span')].map(el=>el.firstChild.textContent)));
+        if(phone){
+          await page.locator('.story.current .cover').click();
+          await page.keyboard.press('ArrowRight');
+          await page.keyboard.press('ArrowRight');
+          await page.evaluate(()=>Promise.all([...document.querySelectorAll('dialog img')].map(img=>img.decode())));
+          await page.screenshot({path:path.join(__dirname,'pro390-example.png')});
+          await page.keyboard.press('Escape');
+          await page.waitForSelector('#modal .viewport',{state:'detached'});
+        }
+        for(const label of ['shop','estate']){
+          await next.click();
+          await shot(label,'#stories');
+        }
+      }
       if(phone) {
         await page.locator('#hero-demo .view').first().click();
         await page.waitForTimeout(600);
