@@ -97,14 +97,28 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await page.locator('.how-link').getAttribute('href'),'#platform');
       assert.equal(await page.locator('#tl-header-links a[href="#platform"]').innerText(),'How It Works');
       const join = page.locator('.tl-header-join');
-      assert.equal(await join.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+      const buttonStyle = control => control.evaluate(async el => {
+        await Promise.all(el.getAnimations().map(animation => animation.finished));
+        const {backgroundColor, border, color} = getComputedStyle(el);
+        return {backgroundColor, border, color, hoverFill:getComputedStyle(el,'::after').backgroundColor};
+      });
+      const outline = await buttonStyle(join);
+      assert.equal(outline.backgroundColor,'rgba(0, 0, 0, 0)');
+      const actions = await page.locator('#pricing .tl-plan-cta, #pricing .tl-compare-toggle').all();
+      assert.equal(actions.length,5);
+      for (const action of actions) assert.deepEqual(await buttonStyle(action),outline);
       if (viewport.width > 760) {
         await join.hover();
-        await join.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
-        assert.equal(await join.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 118, 110)');
+        const filled = await buttonStyle(join);
+        assert.equal(filled.backgroundColor,'rgb(15, 118, 110)');
+        for (const action of actions) {
+          await action.hover();
+          assert.deepEqual(await buttonStyle(action),filled);
+        }
         await page.mouse.move(0,0);
+        assert.deepEqual(await buttonStyle(actions.at(-1)),outline);
       }
-      for (const selector of ['.how-link', '.tl-plan-cta', '.tl-compare-toggle',
+      for (const selector of ['.how-link',
         '.tl-billing button[aria-pressed="true"]', '.tl-plan-badge', '.ares-closing .ds-btn-primary',
         '.tl2-dock-join', '.tl2-dock-send']) {
         const fills = await page.locator(selector).evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor));

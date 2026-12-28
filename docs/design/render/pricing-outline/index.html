@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pricing buttons · TraceLayer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1700px;padding:clamp(12px,3vw,44px);font:16px/1.5 system-ui,sans-serif;background:#191a20;color:#edf5ef}
+header,section{display:flex;gap:clamp(10px,2vw,28px);justify-content:space-between}
+header{align-items:center;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}
+h1{font-size:24px}
+h2{font-size:18px;margin:26px 0 8px}
+a{color:#7edfd2;text-underline-offset:4px}
+figure{min-width:0;flex:1}
+figcaption,p{font-size:14px;color:#cccbe0;margin-bottom:8px}
+img{display:block;width:100%;margin-bottom:6px;border-radius:8px}
+#phone{max-width:808px}
+@media(max-width:760px){#desktop{display:grid}#desktop img,#hover{width:720px}#desktop figure,div{overflow:auto}}
+</style>
+<header><h1>Pricing buttons</h1><a href="../../../../index.html#pricing">Try the updated pricing section</a></header>
+<h2>Desktop</h2>
+<section id="desktop">
+  <figure><figcaption>Current screen</figcaption><a href="current1440.png"><img src="current1440.png" alt="All five pricing buttons filled"></a></figure>
+  <figure><figcaption>Proposed mockup</figcaption><a href="proposed1440.png"><img src="proposed1440.png" alt="All five pricing buttons outlined"></a></figure>
+</section>
+<h2>Hover on Choose Start</h2>
+<div><img id="hover" src="hover.png" alt="Only Choose Start fills with teal on hover"></div>
+<h2>Phone width</h2>
+<p>Button details from the four stacked plans at 390 pixels.</p>
+<section id="phone">
+  <figure><figcaption>Current screen</figcaption>
+    <img src="current390-0.png" alt="Start free filled">
+    <img src="current390-1.png" alt="Choose Start filled">
+    <img src="current390-2.png" alt="Choose Professional filled">
+    <img src="current390-3.png" alt="Talk to us and Compare plans filled">
+  </figure>
+  <figure><figcaption>Proposed mockup</figcaption>
+    <img src="proposed390-0.png" alt="Start free outlined">
+    <img src="proposed390-1.png" alt="Choose Start outlined">
+    <img src="proposed390-2.png" alt="Choose Professional outlined">
+    <img src="proposed390-3.png" alt="Talk to us and Compare plans outlined">
+  </figure>
+</section>
+</html>
