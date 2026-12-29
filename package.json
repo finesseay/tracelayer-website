@@ -1,0 +1,14 @@
+{
+  "name": "tracelayer-website",
+  "private": true,
+  "scripts": {
+    "build": "node docs/website/build.mjs",
+    "test": "npm run verify",
+    "verify": "npm run build && vitest run --disableConsoleIntercept docs/website/signup-colours.test.mjs --reporter=default --reporter=./docs/website/performance-case-reporter.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

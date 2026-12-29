@@ -1,6 +1,6 @@
 # TraceLayer public website
 
-Static source for **https://tracelayer.com**. No build step is required.
+Static source for **https://tracelayer.com**. GitHub Pages serves the source directly.
 
 | Path | Purpose |
 | --- | --- |
@@ -26,11 +26,28 @@ Newsletter capture uses the existing `api.tracelayer.com/waitlist` service.
 
 ## Local checks
 
+The required check uses Node 22 and Chromium. Run it from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run verify
+```
+
+Verification builds a fresh static copy in `build/site` and runs Chromium against
+that copy at desktop and phone widths. It measures the blog Sign Up hover fill
+against the requested `rgb(15, 118, 110)`, then checks the other buttons and accents
+against that measurement. Outlined controls fill on hover and keyboard focus.
+Solid buttons use a darker hover colour. A temporary red override must be rejected.
+The Run lists each measured property and the build result. The Vitest reporter and
+result adapter in `docs/website` are unchanged copies from TraceLayer’s `scripts/`
+so the isolated check can report the named test without access to another checkout.
+
+The additional checks below need Git history for the archived pages and network
+access for the public analytics SDK unless supplied locally.
 After changing homepage navigation, run `node docs/website/sync-blog-header.cjs`.
 The website tests check the static blog bundle against the homepage source.
 
 ```sh
-npm install --no-save --package-lock=false playwright
 node --test docs/website/verify.cjs
 node --test docs/analytics/verify.cjs
 node --test infra/waitlist.test.mjs
@@ -85,8 +102,7 @@ not by this static website repository.
 Completed registrations, verification and activation come from the separately
 implemented server events, not the public website.
 
-Run `npm install --no-save --package-lock=false playwright`, then
-`node --test docs/analytics/verify.cjs`. Chromium is required. Tests fetch the public
+After `npm ci --ignore-scripts`, run `node --test docs/analytics/verify.cjs`. Chromium is required. Tests fetch the public
 SDK but intercept ingestion and external service requests locally. They never add
 synthetic data to the production project. `POSTHOG_SDK_PATH` can point to a downloaded
 SDK for repeatable runs; its SHA-256 is recorded with the evidence.
