@@ -20,19 +20,21 @@ function sync(check = false) {
   const home = read('index.html').toString();
   const header = home.match(/  <div class="ds-header-wrapper waitlist-theme">[\s\S]*?\n  <\/div>/);
   if (!header) throw Error('Homepage navigation not found');
-  const closing = home.match(/    <div class="ares-closing">[\s\S]*?<!-- waitlist dock -->[\s\S]*?\n  <\/div>/);
+  const closing = home.match(/    <footer id="footer"[\s\S]*?<!-- waitlist dock -->[\s\S]*?\n  <\/div>/);
   if (!closing) throw Error('Homepage footer or newsletter missing');
   const footer = '<div class="waitlist-area waitlist-theme">\n' + closing[0]
     .replaceAll('href="#', 'href="https://tracelayer.com/#')
     .replaceAll('href="legal/', 'href="https://tracelayer.com/legal/')
     .replace('href="blog/"', 'href="index.html"')
+    .replaceAll('href="blog/alternatives.html#', 'href="alternatives.html#')
     .replace('assets/e945c26ea88aba90.svg', 'assets/tracelayer-logo.svg')
     + '\n<script src="waitlist/signup.js"></script>';
   // The blog has its own sticky header and no orbit hero to observe.
   const signup = read('waitlist/signup.js').toString()
     .replace(/  function updateHeader\(\)[\s\S]*?\n  updateHeader\(\);/, '  updateDockVisibility();');
   emit('waitlist/signup.js', signup);
-  for (const file of ['footer-options/layouts.css', 'platform/style.css', 'assets/6ef15091167b26d0.png']) {
+  for (const file of ['footer-options/layouts.css', 'platform/style.css', 'assets/6ef15091167b26d0.png',
+    'assets/fonts/tracelayer-outfit-500.woff2', 'assets/homepage/fonts/inter.woff2', 'assets/homepage/fonts/onest.woff2']) {
     emit(file, read(file));
   }
   // Older cached blog CSS stretches every image, including the footer logo.
@@ -52,6 +54,7 @@ function sync(check = false) {
     const stylesheet = /href="style\.css(?:\?v=[a-f0-9]+)?"/;
     if (!stylesheet.test(page)) throw Error('Missing blog stylesheet in ' + file);
     emit(file, page.replace(stylesheet, 'href="style.css?v=' + version + '"')
+      .replace(/href="footer-options\/layouts\.css[^"]*"/, home.match(/href="footer-options\/layouts\.css[^"]*"/)[0])
       .replace(block, () => '<header>\n' + menu + '\n</header>')
       .replace(end, () => footer));
   }

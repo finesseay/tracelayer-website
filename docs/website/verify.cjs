@@ -119,10 +119,18 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
         assert.deepEqual(await buttonStyle(actions.at(-1)),outline);
       }
       for (const selector of ['.how-link',
-        '.tl-billing button[aria-pressed="true"]', '.tl-plan-badge', '.ares-closing .ds-btn-primary',
+        '.tl-billing button[aria-pressed="true"]', '.tl-plan-badge',
         '.tl2-dock-join', '.tl2-dock-send']) {
         const fills = await page.locator(selector).evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor));
         assert(fills.length && fills.every(fill => fill === 'rgb(15, 118, 110)'), selector+' '+fills);
+      }
+      const footerSignup = page.locator('#footer .footer-signup');
+      assert.equal(await footerSignup.getAttribute('href'), 'https://tracelayer.com/signup');
+      assert.equal((await buttonStyle(footerSignup)).backgroundColor, 'rgb(255, 255, 255)');
+      if (viewport.width > 760) {
+        await footerSignup.hover();
+        assert.equal((await buttonStyle(footerSignup)).backgroundColor, 'rgb(15, 118, 110)');
+        await page.mouse.move(0,0);
       }
       await page.locator('#hero-demo .view').click();
       await page.locator('#modal .nextframe').click();
@@ -320,7 +328,7 @@ test('homepage, archives, navigation, newsletter and native video in Chromium', 
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       if(viewport.width<=600) {
         assert((await page.locator('#footer').boundingBox()).height<800);
-        for(const box of await page.locator('.mars-links a,.mars-social a,.mars-contact,.newsletter-trigger').evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))))assert(box.width>=44&&box.height>=44);
+        for(const box of await page.locator('#footer a,#footer button').evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))))assert(box.width>=44&&box.height>=44);
       }
       await page.locator('.newsletter-trigger').click();await page.keyboard.press('Escape');
       assert.equal(await page.locator('.newsletter-trigger').evaluate(el=>el===document.activeElement),true);
@@ -365,7 +373,7 @@ test('blog navigation matches homepage layout and mobile disclosure', async t =>
   for (const width of [320,390,760,768,1024,1440]) {
     await page.setViewportSize({width,height:800});
     const home = await measure('index.html');
-    for (const file of ['index','brief','report','review']) {
+    for (const file of ['index','brief','report','review','alternatives']) {
       const blog = await measure('blog/'+file+'.html');
       // The blog retains Platform, so the first navigation links sit further left.
       assert.equal(await page.locator('#tl-header-links a').nth(1).textContent(),'Platform');
@@ -404,12 +412,12 @@ test('blog closing section matches the homepage and opens the newsletter', async
     route.fulfill({contentType:'text/css', body:'img { width: 100%; height: auto }'}));
   async function closing(file) {
     await page.goto(require('node:url').pathToFileURL(path.join(root,file)).href, {waitUntil:'domcontentloaded'});
-    await page.locator('.ares-closing').scrollIntoViewIfNeeded();
+    await page.locator('#footer').scrollIntoViewIfNeeded();
     return page.evaluate(async () => {
       await document.fonts.ready;
-      await Promise.all([...document.querySelectorAll('.ares-closing img')].map(img => img.decode()));
-      const top = document.querySelector('.ares-closing').getBoundingClientRect().top;
-      return [...document.querySelectorAll('.ares-closing, .ares-closing *')].map(el => {
+      await Promise.all([...document.querySelectorAll('#footer img')].map(img => img.decode()));
+      const top = document.querySelector('#footer').getBoundingClientRect().top;
+      return [...document.querySelectorAll('#footer, #footer *')].map(el => {
         const {x,y,width,height} = el.getBoundingClientRect();
         const {font,color,letterSpacing} = getComputedStyle(el);
         return [x,Math.round(y-top),width,height,font,color,letterSpacing];
@@ -419,14 +427,17 @@ test('blog closing section matches the homepage and opens the newsletter', async
   for (const width of [320,390,600,760,768,1024,1440]) {
     await page.setViewportSize({width,height:800});
     const home = await closing('index.html');
-    const links = await page.locator('.ares-closing a').evaluateAll(nodes =>
+    assert.deepEqual(await page.locator('#footer .columns h3').allTextContents(), ['Product','Alternatives','Resources']);
+    assert.deepEqual(await page.locator('#footer a[href^="#"]').evaluateAll(nodes =>
+      nodes.filter(a => !a.hash || !document.getElementById(a.hash.slice(1))).map(a => a.href)), []);
+    const links = await page.locator('#footer a').evaluateAll(nodes =>
       nodes.map(a => new URL(a.getAttribute('href').replace(new URL('.', location.href).href, ''), 'https://tracelayer.com/').href));
-    for (const file of ['index','brief','report','review']) {
+    for (const file of ['index','brief','report','review','alternatives']) {
       assert.deepEqual(await closing('blog/'+file+'.html'), home, file+' at '+width);
       assert.equal(await page.locator('footer').count(), 1);
-      assert.deepEqual(await page.locator('.ares-closing a').evaluateAll(nodes =>
-        nodes.map(a => a.getAttribute('href') === 'index.html' ? 'https://tracelayer.com/blog/' : a.href)), links);
-      assert(await page.evaluate(() => [...document.querySelectorAll('.ares-closing a, .newsletter-trigger')].every(el => {
+      assert.deepEqual(await page.locator('#footer a').evaluateAll(nodes =>
+        nodes.map(a => new URL(a.getAttribute('href') === 'index.html' ? './' : a.getAttribute('href'), 'https://tracelayer.com/blog/').href)), links);
+      assert(await page.evaluate(() => [...document.querySelectorAll('#footer a, .newsletter-trigger')].every(el => {
         const rect = el.getBoundingClientRect();
         return rect.left >= 0 && rect.right <= innerWidth && rect.height > 0;
       })));
@@ -438,7 +449,32 @@ test('blog closing section matches the homepage and opens the newsletter', async
       await page.waitForSelector('#tl2Dock[data-state="done"]');
       await page.keyboard.press('Escape');
       assert(await page.locator('#tl2Dock').isHidden());
+      assert(await page.locator('.newsletter-trigger').evaluate(el => el === document.activeElement));
       await page.evaluate(() => localStorage.clear());
+    }
+  }
+});
+
+test('Landscape alternatives lead to the matching comparison on desktop and mobile', async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium', args:['--no-sandbox']});
+  t.after(() => browser.close());
+  const page = await browser.newPage({reducedMotion:'reduce'});
+  page.setDefaultTimeout(5000);
+  await page.route(/^https?:/, route => route.abort());
+  for (const width of [320,1440]) {
+    await page.setViewportSize({width,height:800});
+    for (const file of ['index.html','blog/index.html']) {
+      for (const name of ['Hyperagent','OpenClaw','Hermes Agent']) {
+        await page.goto(require('node:url').pathToFileURL(path.join(root,file)).href);
+        const nav = page.getByRole('navigation', {name:'Alternatives'});
+        await nav.getByRole('link', {name,exact:true}).click();
+        const target = page.locator('h2:target');
+        assert.equal(await target.innerText(), 'TraceLayer vs '+name);
+        assert(await target.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return box.top >= document.querySelector('header').getBoundingClientRect().bottom && box.bottom <= innerHeight;
+        }), name+' heading is visible below the sticky header');
+      }
     }
   }
 });

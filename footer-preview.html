@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Landscape footer · TraceLayer</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/homepage/fonts/inter.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1680px;padding:clamp(14px,3vw,48px);background:#f6f8f7;color:#152421;font:14px/1.5 Inter,Arial,sans-serif}
+header,nav,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #d5dfda;padding-bottom:20px}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.04em;margin:0}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.02em}
+a{color:#0f665f;text-underline-offset:4px}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+nav a:first-child{border-radius:10px;background:#0f766e;color:white;text-decoration:none;padding:0 18px;font-weight:600}
+nav a:first-child:hover{background:#115e59}
+.switch{margin:22px 0;gap:4px;border:1px solid #d5dfda;border-radius:12px;background:white;padding:3px;width:fit-content}
+button{border:0;border-radius:9px;padding:0 18px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#edf4f2}
+button[aria-pressed=true]{color:white;background:#19322f}
+:focus-visible{outline:3px solid #0e9485;outline-offset:3px}
+section+section{margin-top:30px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.mobile .pair{max-width:808px}
+figure{margin:0}
+figcaption{font-weight:600;margin-bottom:8px;color:#405650}
+figure:nth-child(2) figcaption{color:#0f766e}
+img{display:block;width:100%;border-radius:10px;box-shadow:0 1px 5px #13241d20}
+@media(max-width:600px){main{display:flex;flex-direction:column}.mobile{order:-1}section+section{margin:0 0 24px}figcaption{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Landscape footer</h1>
+  <nav aria-label="Explore the updated site">
+    <a id="open" href="index.html#footer">Open homepage footer</a>
+    <a href="blog/alternatives.html">Read comparisons</a>
+  </nav>
+</header>
+<div role="group" aria-label="Choose a page" class="switch">
+  <button type="button" value="home" aria-pressed="true">Homepage</button>
+  <button type="button" value="blog" aria-pressed="false">Blog</button>
+</div>
+<main>
+  <section>
+    <h2>Desktop</h2>
+    <div class="pair">
+      <figure><figcaption>Current screen</figcaption><a href="docs/design/render/landscape-footer/currenthome1440.png"><img alt="Original homepage footer on desktop" src="docs/design/render/landscape-footer/currenthome1440.png"></a></figure>
+      <figure><figcaption>Proposed mockup</figcaption><a href="docs/design/render/landscape-footer/proposedhome1440.png"><img alt="Landscape homepage footer on desktop" src="docs/design/render/landscape-footer/proposedhome1440.png"></a></figure>
+    </div>
+  </section>
+  <section class="mobile">
+    <h2>Mobile</h2>
+    <div class="pair">
+      <figure><figcaption>Current screen</figcaption><a href="docs/design/render/landscape-footer/currenthome390.png"><img alt="Original homepage footer on mobile" src="docs/design/render/landscape-footer/currenthome390.png"></a></figure>
+      <figure><figcaption>Proposed mockup</figcaption><a href="docs/design/render/landscape-footer/proposedhome390.png"><img alt="Landscape homepage footer on mobile" src="docs/design/render/landscape-footer/proposedhome390.png"></a></figure>
+    </div>
+  </section>
+</main>
+<script>
+const buttons = document.querySelectorAll('button');
+const link = document.getElementById('open');
+for (const button of buttons) button.addEventListener('click', () => {
+  for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+  const blog = button.value === 'blog';
+  link.href = blog ? 'blog/index.html#footer' : 'index.html#footer';
+  link.textContent = blog ? 'Open blog footer' : 'Open homepage footer';
+  for (const img of document.images) {
+    img.src = img.src.replace(/(home|blog)(?=\d+\.png$)/, button.value);
+    img.parentNode.href = img.src;
+    img.alt = img.alt.replace(/homepage|blog/, blog ? 'blog' : 'homepage');
+  }
+});
+</script>
+</body>
+</html>
