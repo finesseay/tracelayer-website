@@ -25,8 +25,7 @@ function sync(check = false) {
   const footer = '<div class="waitlist-area waitlist-theme">\n' + closing[0]
     .replaceAll('href="#', 'href="https://tracelayer.com/#')
     .replaceAll('href="legal/', 'href="https://tracelayer.com/legal/')
-    .replace('href="blog/"', 'href="index.html"')
-    .replaceAll('href="blog/alternatives.html#', 'href="alternatives.html#')
+    .replaceAll('href="blog/', 'href="')
     .replace('assets/e945c26ea88aba90.svg', 'assets/tracelayer-logo.svg')
     + '\n<script src="waitlist/signup.js"></script>';
   // The blog has its own sticky header and no orbit hero to observe.
@@ -45,7 +44,7 @@ function sync(check = false) {
     const menu = header[0]
       .replace('<a href="#platform">How It Works</a>', '<a href="#team-benefits">How It Works</a>\n        <a href="#platform">Platform</a>')
       .replaceAll('href="#', 'href="https://tracelayer.com/#')
-      .replace('href="blog/"', 'href="index.html" aria-current="' + current + '"');
+      .replace('href="blog/index.html"', 'href="index.html" aria-current="' + current + '"');
     const page = read('blog/' + file).toString();
     const block = /<header>[\s\S]*?<\/header>/;
     if (!block.test(page)) throw Error('Missing header in ' + file);

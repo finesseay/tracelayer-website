@@ -430,13 +430,16 @@ test('blog closing section matches the homepage and opens the newsletter', async
     assert.deepEqual(await page.locator('#footer .columns h3').allTextContents(), ['Product','Alternatives','Resources']);
     assert.deepEqual(await page.locator('#footer a[href^="#"]').evaluateAll(nodes =>
       nodes.filter(a => !a.hash || !document.getElementById(a.hash.slice(1))).map(a => a.href)), []);
+    // Saved previews serve explicit filenames and do not resolve directory indexes.
+    assert.deepEqual(await page.locator('#tl-header-links a, #footer a').filter({hasText:/^Blog$/})
+      .evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))), ['blog/index.html', 'blog/index.html']);
     const links = await page.locator('#footer a').evaluateAll(nodes =>
-      nodes.map(a => new URL(a.getAttribute('href').replace(new URL('.', location.href).href, ''), 'https://tracelayer.com/').href));
+      nodes.map(a => new URL(a.getAttribute('href'), 'https://tracelayer.com/').href));
     for (const file of ['index','brief','report','review','alternatives']) {
       assert.deepEqual(await closing('blog/'+file+'.html'), home, file+' at '+width);
       assert.equal(await page.locator('footer').count(), 1);
       assert.deepEqual(await page.locator('#footer a').evaluateAll(nodes =>
-        nodes.map(a => new URL(a.getAttribute('href') === 'index.html' ? './' : a.getAttribute('href'), 'https://tracelayer.com/blog/').href)), links);
+        nodes.map(a => new URL(a.getAttribute('href'), 'https://tracelayer.com/blog/').href)), links);
       assert(await page.evaluate(() => [...document.querySelectorAll('#footer a, .newsletter-trigger')].every(el => {
         const rect = el.getBoundingClientRect();
         return rect.left >= 0 && rect.right <= innerWidth && rect.height > 0;
